@@ -64,4 +64,10 @@ class MasterPostController extends Controller
                 ]);
         }
     }
+
+    public function manage_post()
+    {
+        $posts = Post::where('user_id', auth()->id())->get();
+        return view('home.post.manage_post', compact('posts'));
+    }
 }

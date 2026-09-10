@@ -37,6 +37,9 @@
     <!-- CSS Files -->
     <link id="pagestyle" href="{{ asset('admin_asset/css/material-dashboard.css?v=3.2.0') }}" rel="stylesheet" />
 </head>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+@stack('scripts')
 
 <body class="g-sidenav-show  bg-gray-100">
     <aside class="sidenav navbar navbar-vertical navbar-expand-xs border-radius-lg fixed-start ms-2  bg-white my-2"
@@ -108,15 +111,15 @@
                     </h6>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-dark {{ request()->routeIs('post.manage') ? 'active' : '' }}"
-                        href="{{ route('post.manage') }}">
+                    <a class="nav-link text-dark {{ request()->routeIs('admin.post.manage') ? 'active' : '' }}"
+                        href="{{ route('admin.post.manage') }}">
                         <i class="material-symbols-rounded opacity-5">post</i>
                         <span class="nav-link-text ms-1">Posts</span>
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-dark {{ request()->routeIs('review.manage') ? 'active' : '' }}"
-                        href="{{ route('review.manage') }}">
+                    <a class="nav-link text-dark {{ request()->routeIs('admin.post.review.manage') ? 'active' : '' }}"
+                        href="{{ route('admin.post.review.manage') }}">
                         <i class="material-symbols-rounded opacity-5">Reviews</i>
                         <span class="nav-link-text ms-1">Reviews</span>
                     </a>
@@ -131,8 +134,8 @@
                     </h6>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-dark {{ request()->routeIs('admin.manage.user') ? 'active' : '' }}"
-                        href="{{ route('admin.manage.user') }}">
+                    <a class="nav-link text-dark {{ request()->routeIs('admin.users.index') ? 'active' : '' }}"
+                        href="{{ route('admin.users.index') }}">
                         <i class="material-symbols-rounded opacity-5">person</i>
                         <span class="nav-link-text ms-1">Users</span>
                     </a>

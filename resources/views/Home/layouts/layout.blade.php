@@ -60,8 +60,8 @@
             </div>
         </div>
         <div class="nav-links">
-            <a href="#" class="active">Home</a>
-            <a href="pages/announcement.html">Alerts</a>
+            <a href="{{ route('user.dashboard') }}" class="active">Home</a>
+            <a href="{{ route('user.announcement') }}">Announcements</a>
             <a href="pages/post.html">News</a>
             <a href="pages/event.html">Events</a>
             <a href="#">Resources</a>
@@ -99,6 +99,10 @@
 
                             <a class="dd-row" href="">
                                 <i class="ti ti-user"></i> My Profile
+                            </a>
+
+                            <a class="dd-row" href="{{ route('manage.post') }}">
+                                <i class="ti ti-list-details t"></i> Posts
                             </a>
 
                             <a class="dd-row" href="">
