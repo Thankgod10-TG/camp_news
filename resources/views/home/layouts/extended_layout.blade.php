@@ -337,6 +337,102 @@
         </button>
     @endauth
     <!-- ═══ MODAL ═══ -->
+     <div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+        <div class="modal">
+            <div class="modal-head">
+                <div class="modal-title">
+                    <i class="ti ti-edit" aria-hidden="true"></i> Submit a campus post
+                </div>
+                <button class="modal-close" onclick="closeModal()" aria-label="Close">
+                    <i class="ti ti-x" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                @if ($errors->any())
+                    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
+                        <ul>
+                            @foreach ($errors->all() as $error)
+                                <li class="py-2 px-3">{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                <form action="{{ route('store.post') }}" method="POST" enctype="multipart/form-data">
+                    @csrf
+
+                    <div class="form-row">
+                        <label class="form-label">Post title *</label>
+                        <input type="text" class="form-input @error('title') is-invalid @enderror" id="postTitle"
+                            name="title" value="{{ old('title') }}"
+                            placeholder="E.g. Library extended hours this week..." maxlength="100"
+                            oninput="updateCount(this,'tc',100)" />
+                        <div class="char-count"><span id="tc">{{ old('title') ? strlen(old('title')) : 0 }}</span>/100
+                        </div>
+                        @error('title')
+                            <small class="text-red-500 small">{{ $message }}</small>
+                        @enderror
+                    </div>
+
+                    <div class="form-row-2">
+                        <div>
+                            <label class="form-label">Category *</label>
+                            <select class="form-input @error('category_id') is-invalid @enderror" name="category_id"
+                                id="exampleFormControlSelect1">
+                                <option value="">-- Select Category --</option>
+                                {{-- ($categories ?? []) prevents an "undefined variable" error on pages whose
+                                controller doesn't pass $categories --}}
+                                @foreach($categories as $category)
+
+                                    <option value="{{ $category->id }}">
+                                        {{ $category->name }}
+                                    </option>
+
+                                @endforeach
+                            </select>
+                            @error('category_id')
+                                <small class="text-red-500 ">{{ $message }}</small>
+                            @enderror
+                        </div>
+
+                        <div class="input-group input-group-static">
+                            <label class="form-label">Add image if any</label>
+                            <input type="file" name="featured_image" accept="image/*"
+                                class="form-input @error('image') is-invalid @enderror">
+                            @error('image')
+                                <small class="text-red-500 ">{{ $message }}</small>
+                            @enderror
+                        </div>
+                    </div>
+
+                    <div class="form-row" style="margin-bottom:0;">
+                        <label class="form-label">Summary *</label>
+                        <textarea class="form-input @error('body') is-invalid @enderror" id="postExcerpt" name="body"
+                            placeholder="Write a brief summary of the information you want to share..." maxlength="200"
+                            oninput="updateCount(this,'ec',200)">{{ old('body') }}</textarea>
+                        <div class="char-count"><span id="ec">{{ old('body') ? strlen(old('body')) : 0 }}</span>/200
+                        </div>
+                        @error('body')
+                            <small class="text-red-500 ">{{ $message }}</small>
+                        @enderror
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        <i class="ti ti-send" aria-hidden="true"></i> Submit post
+                    </button>
+                </form>
+            </div>
+
+            <div class="modal-foot">
+                <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+                <div class="modal-actions">
+                    <button class="btn-draft" onclick="showToast('Draft saved!')">Save draft</button>
+                </div>
+            </div>
+        </div>
+    </div>
     @yield('create_post')
 
     @if ($errors->any() || old('title'))
@@ -394,149 +490,270 @@
 
 
     <script>
-                document.addEventListener('DOMContentLoaded', function () {
+    /* =========================================================
+       MOBILE MENU
+    ========================================================= */
+    document.addEventListener('DOMContentLoaded', function () {
 
-            const menuBtn = document.getElementById('mobileMenuBtn');
-            const mobileNav = document.getElementById('mobileNavLinks');
+        const menuBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNavLinks');
 
-            if (!menuBtn || !mobileNav) {
-                console.error('Mobile menu elements not found.');
-                return;
+        if (!menuBtn || !mobileNav) {
+            console.error('Mobile menu elements not found.');
+            return;
+        }
+
+        menuBtn.addEventListener('click', function (event) {
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            mobileNav.classList.toggle('mobile-open');
+
+            const isOpen = mobileNav.classList.contains('mobile-open');
+
+            menuBtn.setAttribute(
+                'aria-expanded',
+                isOpen ? 'true' : 'false'
+            );
+
+            if (isOpen) {
+                menuBtn.innerHTML = '<i class="ti ti-x"></i>';
+            } else {
+                menuBtn.innerHTML = '<i class="ti ti-menu-2"></i>';
             }
+        });
 
-            menuBtn.addEventListener('click', function (event) {
 
-                event.preventDefault();
-                event.stopPropagation();
+        /* Close when clicking a link */
+        mobileNav.querySelectorAll('a').forEach(function (link) {
 
-                mobileNav.classList.toggle('mobile-open');
+            link.addEventListener('click', function () {
 
-                const isOpen = mobileNav.classList.contains('mobile-open');
+                mobileNav.classList.remove('mobile-open');
 
                 menuBtn.setAttribute(
                     'aria-expanded',
-                    isOpen ? 'true' : 'false'
+                    'false'
                 );
 
-                if (isOpen) {
-                    menuBtn.innerHTML = '<i class="ti ti-x"></i>';
-                } else {
-                    menuBtn.innerHTML = '<i class="ti ti-menu-2"></i>';
-                }
-            });
-
-
-            /* Close when clicking a link */
-            mobileNav.querySelectorAll('a').forEach(function (link) {
-
-                link.addEventListener('click', function () {
-
-                    mobileNav.classList.remove('mobile-open');
-
-                    menuBtn.setAttribute('aria-expanded', 'false');
-
-                    menuBtn.innerHTML =
-                        '<i class="ti ti-menu-2"></i>';
-                });
-
-            });
-
-
-            /* Close when clicking outside */
-            document.addEventListener('click', function (event) {
-
-                if (
-                    !mobileNav.contains(event.target) &&
-                    !menuBtn.contains(event.target)
-                ) {
-
-                    mobileNav.classList.remove('mobile-open');
-
-                    menuBtn.setAttribute('aria-expanded', 'false');
-
-                    menuBtn.innerHTML =
-                        '<i class="ti ti-menu-2"></i>';
-                }
-
+                menuBtn.innerHTML =
+                    '<i class="ti ti-menu-2"></i>';
             });
 
         });
 
-        function subscribe() {
-            const v = document.getElementById('emailInput').value.trim();
-            if (!v || !v.includes('@')) {
-                showToast('Please enter a valid email address.');
-                return;
+
+        /* Close when clicking outside */
+        document.addEventListener('click', function (event) {
+
+            if (
+                !mobileNav.contains(event.target) &&
+                !menuBtn.contains(event.target)
+            ) {
+
+                mobileNav.classList.remove('mobile-open');
+
+                menuBtn.setAttribute(
+                    'aria-expanded',
+                    'false'
+                );
+
+                menuBtn.innerHTML =
+                    '<i class="ti ti-menu-2"></i>';
             }
-            showToast('Subscribed! You will receive campus alerts instantly.');
-            document.getElementById('emailInput').value = '';
+
+        });
+
+    });
+
+
+    /* =========================================================
+       PROFILE DROPDOWN
+    ========================================================= */
+    function toggleDD() {
+
+        const profileDD = document.getElementById('profileDD');
+        const profileAv = document.getElementById('profileAv');
+
+        if (!profileDD || !profileAv) {
+            return;
         }
 
-        let toastTimer;
+        const isOpen = profileDD.classList.contains('show');
 
-        function showToast(msg) {
-            const t = document.getElementById('toast');
-            t.textContent = msg;
-            t.classList.add('show');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+        if (isOpen) {
+
+            profileDD.classList.remove('show');
+            profileAv.classList.remove('open');
+
+        } else {
+
+            profileDD.classList.add('show');
+            profileAv.classList.add('open');
+
+        }
+    }
+
+
+    document.addEventListener('click', function (event) {
+
+        const profileWrap = document.getElementById('profileWrap');
+        const profileDD = document.getElementById('profileDD');
+        const profileAv = document.getElementById('profileAv');
+
+        if (!profileWrap || !profileDD || !profileAv) {
+            return;
         }
 
-       function toggleDD() {
+        /* Close dropdown when clicking outside */
+        if (!profileWrap.contains(event.target)) {
 
-    const profileDD = document.getElementById('profileDD');
-    const profileAv = document.getElementById('profileAv');
+            profileDD.classList.remove('show');
+            profileAv.classList.remove('open');
 
-    if (!profileDD || !profileAv) {
-        return;
-    }
-
-    const isOpen = profileDD.classList.contains('show');
-
-    if (isOpen) {
-
-        profileDD.classList.remove('show');
-        profileAv.classList.remove('open');
-
-    } else {
-
-        profileDD.classList.add('show');
-        profileAv.classList.add('open');
-
-    }
-}
-
-
-document.addEventListener('click', function(event) {
-
-    const profileWrap = document.getElementById('profileWrap');
-    const profileDD = document.getElementById('profileDD');
-    const profileAv = document.getElementById('profileAv');
-
-    if (!profileWrap || !profileDD || !profileAv) {
-        return;
-    }
-
-    // If click is outside the profile area, close dropdown
-    if (!profileWrap.contains(event.target)) {
-
-        profileDD.classList.remove('show');
-        profileAv.classList.remove('open');
-
-    }
-
-});
-
-        function outsideClick(e) {
-            if (!document.getElementById('profileWrap').contains(e.target)) closeDD();
         }
 
-        function closeDD() {
-            document.getElementById('profileDD').classList.remove('show');
-            document.getElementById('profileAv').classList.remove('open');
-            document.removeEventListener('click', outsideClick);
+    });
+
+
+    /* =========================================================
+       SUBMIT POST MODAL
+    ========================================================= */
+
+    function openModal() {
+
+        const modalOverlay = document.getElementById('modalOverlay');
+
+        if (!modalOverlay) {
+            console.error('Modal overlay not found.');
+            return;
         }
-    </script>
+
+        modalOverlay.classList.add('show');
+
+        /* Prevent background scrolling */
+        document.body.style.overflow = 'hidden';
+    }
+
+
+    function closeModal() {
+
+        const modalOverlay = document.getElementById('modalOverlay');
+
+        if (!modalOverlay) {
+            console.error('Modal overlay not found.');
+            return;
+        }
+
+        modalOverlay.classList.remove('show');
+
+        /* Restore background scrolling */
+        document.body.style.overflow = '';
+    }
+
+
+    /* Close modal when clicking the dark overlay */
+    function handleOverlayClick(event) {
+
+        const modalOverlay = document.getElementById('modalOverlay');
+
+        if (!modalOverlay) {
+            return;
+        }
+
+        /*
+         * Only close when the actual overlay is clicked,
+         * not when something inside the modal is clicked.
+         */
+        if (event.target === modalOverlay) {
+            closeModal();
+        }
+
+    }
+
+
+    /* =========================================================
+       CHARACTER COUNTERS
+    ========================================================= */
+
+    function updateCount(element, counterId, maxLength) {
+
+        const counter = document.getElementById(counterId);
+
+        if (!counter) {
+            return;
+        }
+
+        counter.textContent = element.value.length;
+    }
+
+
+    /* =========================================================
+       TOAST MESSAGE
+    ========================================================= */
+
+    function showToast(message, type = 'success') {
+
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+
+        if (!toast || !toastMessage) {
+            return;
+        }
+
+        toastMessage.textContent = message;
+
+        toast.style.background =
+            type === 'error'
+                ? '#dc2626'
+                : '#1a1a2e';
+
+        toast.style.opacity = '1';
+        toast.style.visibility = 'visible';
+
+        clearTimeout(window.toastTimeout);
+
+        window.toastTimeout = setTimeout(function () {
+
+            toast.style.opacity = '0';
+            toast.style.visibility = 'hidden';
+
+        }, 3500);
+    }
+
+
+    /* =========================================================
+       SUBMIT FORM
+    ========================================================= */
+
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const postForm = document.querySelector(
+            '#modalOverlay form'
+        );
+
+        if (!postForm) {
+            return;
+        }
+
+        postForm.addEventListener('submit', function () {
+
+            const submitButton =
+                postForm.querySelector('.btn-submit');
+
+            if (submitButton) {
+
+                submitButton.disabled = true;
+
+                submitButton.innerHTML =
+                    '<i class="ti ti-loader-2"></i> Submitting...';
+            }
+
+        });
+
+    });
+</script>
 
 </body>
 

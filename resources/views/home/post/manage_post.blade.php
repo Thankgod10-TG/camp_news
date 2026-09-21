@@ -1,5 +1,5 @@
 {{-- resources/views/Home/layouts/layout.blade.php --}}
-@extends('Home.layouts.layout')
+@extends('home.layouts.layout')
 
 @section('title', 'Manage Posts | UniCampus')
 

@@ -323,7 +323,10 @@ class HomeController extends Controller
             ->orderBy('event_date', 'asc')
             ->paginate(10);
 
-        return view('Home.event.index', compact('events'));
+        $categories = Category::all();
+
+
+        return view('Home.event.index', compact('events', 'categories'));
     }
 
     public function event_details($slug)
