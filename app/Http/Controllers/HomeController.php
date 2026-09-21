@@ -375,7 +375,7 @@ class HomeController extends Controller
             ->get();
 
         return view(
-            'home.announcement.announcement',
+            'home.post.announcement',
             compact('categories')
         );
     }

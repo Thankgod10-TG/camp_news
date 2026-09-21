@@ -184,12 +184,8 @@ Route::middleware(['auth', 'verified', 'rolemanager:user'])->group(function () {
             Route::get('/post', 'posts')
                 ->name('post.index');
 
-            // FIXED: post_details
-            Route::get('/post_details/{slug}', 'post_details')
+            Route::get('/post/{slug}', 'post_details')
                 ->name('post_details.show');
-
-            Route::get('/post/{slug}', 'post')
-                ->name('post.show');
         });
 
 
