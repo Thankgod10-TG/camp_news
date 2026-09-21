@@ -326,7 +326,7 @@ class HomeController extends Controller
         $categories = Category::all();
 
 
-        return view('Home.event.index', compact('events', 'categories'));
+        return view('home.event.index', compact('events', 'categories'));
     }
 
     public function event_details($slug)
@@ -346,7 +346,7 @@ class HomeController extends Controller
             ->take(5)
             ->get();
 
-        return view('Home.event.event', compact(
+        return view('home.event.event', compact(
             'event',
             'recentEvents'
         ));
