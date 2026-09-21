@@ -358,8 +358,9 @@ class HomeController extends Controller
             ->whereIn('status', ['pending', 'published'])
             ->latest('created_at')
             ->paginate(10);
+        $categories = Category::all();
 
-        return view('home.post.index', compact('posts'));
+        return view('home.post.index', compact('posts', 'categories'));
     }
 
     public function post()
