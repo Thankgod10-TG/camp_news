@@ -309,9 +309,11 @@ class HomeController extends Controller
             ->take(5)
             ->get();
 
+          $categories = Category::all();
+
         return view(
             'home.announcement.announcement',
-            compact('announcement', 'recentAnnouncements')
+            compact('announcement', 'recentAnnouncements', 'categories')
         );
     }
 
