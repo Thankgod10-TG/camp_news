@@ -1,46 +1,46 @@
 @extends('home.layouts.extended_layout')
 @section('home_main_content')
-<style>
-    .page-layout main {
-    min-width: 0;
-}
+    <style>
+        .page-layout main {
+            min-width: 0;
+        }
 
-.article-card {
-    min-width: 0;
-    max-width: 100%;
-    overflow: hidden;
-}
+        .article-card {
+            min-width: 0;
+            max-width: 100%;
+            overflow: hidden;
+        }
 
-.article-body {
-    min-width: 0;
-    max-width: 100%;
-    overflow-wrap: anywhere;
-    word-wrap: break-word;
-    word-break: break-word;
-}
+        .article-body {
+            min-width: 0;
+            max-width: 100%;
+            overflow-wrap: anywhere;
+            word-wrap: break-word;
+            word-break: break-word;
+        }
 
-.article-body p,
-.article-body div,
-.article-body span,
-.article-body a {
-    max-width: 100%;
-    overflow-wrap: anywhere;
-    word-wrap: break-word;
-    word-break: break-word;
-}
+        .article-body p,
+        .article-body div,
+        .article-body span,
+        .article-body a {
+            max-width: 100%;
+            overflow-wrap: anywhere;
+            word-wrap: break-word;
+            word-break: break-word;
+        }
 
-.article-body img {
-    max-width: 100%;
-    height: auto;
-}
+        .article-body img {
+            max-width: 100%;
+            height: auto;
+        }
 
-.article-body table {
-    max-width: 100%;
-    width: 100%;
-    overflow-x: auto;
-    display: block;
-}
-</style>
+        .article-body table {
+            max-width: 100%;
+            width: 100%;
+            overflow-x: auto;
+            display: block;
+        }
+    </style>
     <div class="page-layout">
         <main>
 
@@ -64,16 +64,16 @@
                 <div class="article-body">
 
                     <h1 style="
-        margin: 0 0 28px;
-        padding-bottom: 18px;
-        color: #0b1730;
-        font-size: 34px;
-        line-height: 1.2;
-        font-weight: 900;
-        letter-spacing: -0.8px;
-        text-align: left;
-        border-bottom: 1px solid #e5e7eb;
-    ">
+            margin: 0 0 28px;
+            padding-bottom: 18px;
+            color: #0b1730;
+            font-size: 34px;
+            line-height: 1.2;
+            font-weight: 900;
+            letter-spacing: -0.8px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        ">
                         {{ $announcement->title }}
                     </h1>
 
@@ -223,16 +223,42 @@
 
             <!-- SHARE -->
             <div class="sc">
-                <div class="sc-title"><i class="ti ti-share" aria-hidden="true"></i> Share this notice</div>
-                <button class="share-btn" onclick="showToast('Link copied to clipboard!')">
-                    <i class="ti ti-link" aria-hidden="true"></i> Copy link
+
+                <div class="sc-title">
+
+                    <i class="ti ti-share"></i>
+
+                    Share this post
+
+                </div>
+
+
+                <button type="button" class="share-btn" onclick="copyPostLink()">
+
+                    <i class="ti ti-link"></i>
+
+                    Copy link
+
                 </button>
-                <button class="share-btn" onclick="showToast('Opening WhatsApp share...')">
-                    <i class="ti ti-brand-whatsapp" aria-hidden="true"></i> Share on WhatsApp
+
+
+                <button type="button" class="share-btn" onclick="sharePostWhatsApp()">
+
+                    <i class="ti ti-brand-whatsapp"></i>
+
+                    Share on WhatsApp
+
                 </button>
-                <button class="share-btn" onclick="showToast('Opening email share...')">
-                    <i class="ti ti-mail" aria-hidden="true"></i> Share via email
+
+
+                <button type="button" class="share-btn" onclick="sharePostEmail()">
+
+                    <i class="ti ti-mail"></i>
+
+                    Share via email
+
                 </button>
+
             </div>
 
             <!-- RECENT NOTICES -->
@@ -289,4 +315,63 @@
 
         </aside>
     </div>
+    <script>
+
+        function copyPostLink() {
+
+            navigator.clipboard.writeText(window.location.href)
+                .then(function () {
+
+                    if (typeof showToast === 'function') {
+
+                        showToast('Post link copied to clipboard!');
+
+                    } else {
+
+                        alert('Post link copied to clipboard!');
+
+                    }
+
+                })
+                .catch(function () {
+
+                    alert('Unable to copy post link.');
+
+                });
+
+        }
+
+
+        function sharePostWhatsApp() {
+
+            const url = encodeURIComponent(window.location.href);
+
+            const text = encodeURIComponent(
+                "{{ $post->title }}"
+            );
+
+            window.open(
+                "https://wa.me/?text=" + text + "%20" + url,
+                "_blank"
+            );
+
+        }
+
+
+        function sharePostEmail() {
+
+            const subject = encodeURIComponent(
+                "{{ $post->title }}"
+            );
+
+            const body = encodeURIComponent(
+                "Check out this campus post: " + window.location.href
+            );
+
+            window.location.href =
+                "mailto:?subject=" + subject + "&body=" + body;
+
+        }
+
+    </script>
 @endsection
