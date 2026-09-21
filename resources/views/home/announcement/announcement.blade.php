@@ -242,7 +242,7 @@
                 </button>
 
 
-                <button type="button" class="share-btn" onclick="sharePostWhatsApp()">
+                <button type="button" class="share-btn" onclick="shareAnnouncementWhatsApp()">
 
                     <i class="ti ti-brand-whatsapp"></i>
 
@@ -251,7 +251,7 @@
                 </button>
 
 
-                <button type="button" class="share-btn" onclick="sharePostEmail()">
+                <button type="button" class="share-btn" onclick="shareAnnouncementEmail()">
 
                     <i class="ti ti-mail"></i>
 
@@ -342,12 +342,12 @@
         }
 
 
-        function sharePostWhatsApp() {
+        function shareAnnouncementWhatsApp() {
 
             const url = encodeURIComponent(window.location.href);
 
             const text = encodeURIComponent(
-                "{{ $post->title }}"
+                "{{ $announcement->title }}"
             );
 
             window.open(
@@ -358,10 +358,10 @@
         }
 
 
-        function sharePostEmail() {
+        function shareAnnouncementEmail() {
 
             const subject = encodeURIComponent(
-                "{{ $post->title }}"
+                "{{ $announcement->title }}"
             );
 
             const body = encodeURIComponent(
