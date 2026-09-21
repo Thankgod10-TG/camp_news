@@ -384,7 +384,7 @@
                                 <option value="">-- Select Category --</option>
                                 {{-- ($categories ?? []) prevents an "undefined variable" error on pages whose
                                 controller doesn't pass $categories --}}
-                                @foreach($categories as $category)
+                                @foreach($categories ?? [] as $category)
 
                                     <option value="{{ $category->id }}">
                                         {{ $category->name }}

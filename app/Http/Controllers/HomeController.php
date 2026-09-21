@@ -289,8 +289,9 @@ class HomeController extends Controller
             ->where('is_published', true)
             ->latest('created_at')
             ->paginate(10);
+          $categories = Category::all();
 
-        return view('home.announcement.index', compact('announcements'));
+        return view('home.announcement.index', compact('announcements', 'categories'));
     }
 
     public function announcement($slug)
@@ -399,7 +400,6 @@ public function post_details($slug)
         ->exists();
 
     if (!$alreadyViewed) {
-
         PostView::create([
             'user_id' => $user->id,
             'post_id' => $post->id,
@@ -421,9 +421,18 @@ public function post_details($slug)
         ->take(5)
         ->get();
 
+    /*
+    |--------------------------------------------------------------------------
+    | Categories
+    |--------------------------------------------------------------------------
+    */
+
+    $categories = Category::where('is_active', true)->get();
+
     return view('home.post.post_details', compact(
         'post',
-        'recentPosts'
+        'recentPosts',
+        'categories'
     ));
 }
 
