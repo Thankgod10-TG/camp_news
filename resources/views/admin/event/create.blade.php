@@ -78,7 +78,7 @@
             </div>
 
             <div class="input-group input-group-static mb-4 mt-4">
-                <label for="exampleFormControlSelect1" class="ms-0">Announcement Type</label>
+                <label for="exampleFormControlSelect1" class="ms-0">Event Type</label>
                 <select class="form-control" name="category_id" id="exampleFormControlSelect1">
                     <option value="">-- Select Category --</option>
                     @foreach ($categories as $category)
@@ -99,7 +99,7 @@
             {{-- Event Date --}}
             <div class="row">
                 <div class="col-md-6">
-                    <div class="input-group input-group-static my-3">
+                    <div class="input-group is-filled input-group-static my-3">
                         <label class="form-label ms-0">Event Date</label>
                         <input type="date" name="event_date" value="{{ old('event_date') }}" placeholder=" "
                             class="form-control">
@@ -107,7 +107,7 @@
                 </div>
 
                 <div class="col-md-6">
-                    <div class="input-group input-group-static my-3">
+                    <div class="input-group is-filled input-group-static my-3">
                         <label class="form-label ms-0">Registration Deadline</label>
                         <input type="date" name="registration_deadline" value="{{ old('registration_deadline') }}"
                             placeholder=" " class="form-control">
@@ -118,13 +118,13 @@
             {{-- Start Time & End Time --}}
             <div class="row">
                 <div class="col-md-6">
-                    <div class="input-group input-group-static my-3">
+                    <div class="input-group is-filled input-group-static my-3">
                         <label class="form-label ms-0">Start Time</label>
                         <input type="time" name="start_time" value="{{ old('start_time') }}" class="form-control">
                     </div>
                 </div>
                 <div class="col-md-6">
-                    <div class="input-group input-group-static my-3">
+                    <div class="input-group is-filled input-group-static my-3">
                         <label class="form-label ms-0">End Time</label>
                         <input type="time" name="end_time" value="{{ old('end_time') }}" class="form-control">
                     </div>

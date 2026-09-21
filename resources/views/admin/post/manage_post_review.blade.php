@@ -508,22 +508,22 @@
 
                             @if($moderationStatus === 'verified')
 
-                                <i class="bi bi-check-circle me-1"></i>
+                                <i class="material-symbols-rounded opacity-10">verified</i>
                                 Verified
 
                             @elseif($moderationStatus === 'not_verified')
 
-                                <i class="bi bi-dash-circle me-1"></i>
+                                <i class="material-symbols-rounded opacity-10">verified_off</i>
                                 Not Verified
 
                             @elseif($moderationStatus === 'fake')
 
-                                <i class="bi bi-exclamation-octagon me-1"></i>
+                                <i class="material-symbols-rounded opacity-10">dangerous</i>
                                 Fake
 
                             @else
 
-                                <i class="bi bi-clock me-1"></i>
+                                <i class="material-symbols-rounded opacity-10">pending</i>
                                 Pending
 
                             @endif
@@ -543,7 +543,7 @@
                                class="btn btn-outline-primary"
                                title="Review Post">
 
-                                <i class="bi bi-eye me-1"></i>
+                                <i class="material-symbols-rounded opacity-10">reviews</i>
                                 Review
 
                             </a>
@@ -561,7 +561,7 @@
                                     <button type="submit"
                                             class="btn btn-outline-success">
 
-                                        <i class="bi bi-check-lg me-1"></i>
+                                        <i class="material-symbols-rounded opacity-10">verified</i>
                                         Verify
 
                                     </button>
@@ -583,7 +583,7 @@
                                     <button type="submit"
                                             class="btn btn-outline-secondary">
 
-                                        <i class="bi bi-dash-lg me-1"></i>
+                                        <i class="material-symbols-rounded opacity-10">verified_off</i>
                                         Not Verified
 
                                     </button>
@@ -601,7 +601,7 @@
                                         data-bs-toggle="modal"
                                         data-bs-target="#fakeReviewModal{{ $post->id }}">
 
-                                    <i class="bi bi-flag me-1"></i>
+                                    <i class="material-symbols-rounded opacity-10">dangerous</i>
                                     Fake
 
                                 </button>
@@ -631,7 +631,7 @@
 
                             <h5 class="modal-title">
 
-                                <i class="bi bi-exclamation-triangle text-danger me-2"></i>
+                                <i class="material-symbols-rounded opacity-10">dangerous</i>
 
                                 Mark Post as Fake
 

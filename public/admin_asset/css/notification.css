@@ -1,0 +1,105 @@
+        /* Notification dropdown */
+        .admin-notification-dropdown {
+
+            width: 390px;
+
+            max-height: 430px;
+
+            overflow-y: auto;
+
+            overflow-x: hidden;
+
+            transition:
+                max-height 0.3s ease,
+                width 0.3s ease;
+
+        }
+
+
+        /* Expanded notification dropdown */
+        .admin-notification-dropdown.notifications-expanded {
+
+            max-height: 700px;
+
+        }
+
+
+        /* Notification items */
+        .admin-notification-dropdown
+        .notification-row {
+
+            transition:
+                opacity 0.2s ease,
+                transform 0.2s ease;
+
+        }
+
+
+        /* Notification hover */
+        .admin-notification-dropdown
+        .dropdown-item:hover {
+
+            background-color: #f8f9fa;
+
+        }
+
+
+        /* Unread notification */
+        .admin-notification-dropdown
+        .bg-gray-100 {
+
+            background-color: #f1f3f5 !important;
+
+        }
+
+
+        /* Scrollbar */
+        .admin-notification-dropdown::-webkit-scrollbar {
+
+            width: 5px;
+
+        }
+
+
+        .admin-notification-dropdown::-webkit-scrollbar-track {
+
+            background: transparent;
+
+        }
+
+
+        .admin-notification-dropdown::-webkit-scrollbar-thumb {
+
+            background: #c5c5c5;
+
+            border-radius: 10px;
+
+        }
+
+
+        .admin-notification-dropdown::-webkit-scrollbar-thumb:hover {
+
+            background: #999;
+
+        }
+
+
+        /* Mobile */
+        @media (max-width: 576px) {
+
+            .admin-notification-dropdown {
+
+                width: 320px;
+
+                max-width: calc(100vw - 30px);
+
+            }
+
+            .admin-notification-dropdown.notifications-expanded {
+
+                max-height: 650px;
+
+            }
+
+        }
+

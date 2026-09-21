@@ -10,10 +10,48 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MasterAnnouncementController;
 use App\Http\Controllers\MasterEventController;
 use App\Http\Controllers\MasterPostController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProfileController;
+use App\Models\Post;
+use App\Models\User;
+use App\Notifications\NewContentNotification;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index']);
+Route::get('/test-notification', function () {
+
+    $user = User::first();
+
+    $post = Post::first();
+
+    if (!$user) {
+        return 'No user found.';
+    }
+
+    if (!$post) {
+        return 'No post found.';
+    }
+
+    $user->notify(
+        new NewContentNotification(
+            $post,
+            'post'
+        )
+    );
+
+    return 'Notification sent successfully!';
+});
+
+Route::middleware('auth')->group(function () {
+
+    Route::post(
+        '/notifications/mark-all-read',
+        [NotificationController::class, 'markAllRead']
+    )->name('notifications.markAllRead');
+
+});
+
+
 
 //Admin Routes
 Route::middleware(['auth', 'verified', "rolemanager:admin"])->group(function () {
@@ -102,12 +140,39 @@ Route::middleware(['auth', 'verified', "rolemanager:user"])->group(function () {
     Route::prefix('user')->group(function () {
         Route::controller(HomeController::class)->group(function () {
             Route::get('/dashboard', 'index')->name('user.dashboard');
-            Route::get('/announcement', 'announcement')->name('user.announcement');
+            Route::get('/announcement', 'announcements')->name('announcement.show');
+            Route::get('/announcement/{slug}', 'announcement')->name('announcement_details.show');
+            Route::get('/event', 'events')->name('event.show');
+            Route::get('/event/{slug}', 'event_details')->name('event_details.show');
+            Route::get('/post', 'posts')->name('post.index');
+            Route::get('/post_details/{slug}', 'post_detials')->name('post_details.show');
+            Route::get('/post/{slug}', 'post')->name('post.show');
         });
 
-        Route::controller(MasterPostController::class)->group(function () {
-            Route::post('/store/post', 'store')->name('store.post');
-            Route::get('/manage/post', 'manage_post')->name('manage.post');
+        Route::middleware(['auth', 'verified', 'rolemanager:user'])->group(function () {
+
+            Route::prefix('user')->group(function () {
+
+                Route::controller(MasterPostController::class)->group(function () {
+
+                    Route::post('/store/post', 'store')
+                        ->name('store.post');
+
+                    Route::get('/manage/post', 'manage_post')
+                        ->name('manage.post');
+
+                    Route::get('/post/{id}/edit', 'edit')
+                        ->name('user.post.edit');
+
+                    Route::put('/post/{id}', 'update')
+                        ->name('user.post.update');
+
+                    Route::delete('/post/{id}', 'destroy')
+                        ->name('user.post.destroy');
+                });
+
+            });
+
         });
     });
 });

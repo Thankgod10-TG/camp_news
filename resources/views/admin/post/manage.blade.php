@@ -856,7 +856,7 @@
                                class="btn btn-outline-info moderation-action"
                                title="Review Post">
 
-                                <i class="fas fa-eye"></i>
+                                <i class="material-symbols-rounded opacity-10">article</i>
 
                             </a>
 
@@ -875,7 +875,7 @@
                                             class="btn btn-outline-success moderation-action"
                                             title="Verify Post">
 
-                                        <i class="fas fa-check"></i>
+                                        <i class="material-symbols-rounded opacity-10">verified</i>
 
                                     </button>
 
@@ -898,7 +898,7 @@
                                             class="btn btn-outline-secondary moderation-action"
                                             title="Mark Not Verified">
 
-                                        <i class="fas fa-minus"></i>
+                                        <i class="material-symbols-rounded opacity-10">verified_off</i>
 
                                     </button>
 
@@ -917,7 +917,7 @@
                                         data-bs-toggle="modal"
                                         data-bs-target="#fakePostModal{{ $post->id }}">
 
-                                    <i class="fas fa-flag"></i>
+                                    <i class="material-symbols-rounded opacity-10">dangerous</i>
 
                                 </button>
 
@@ -932,7 +932,7 @@
                                     data-bs-toggle="modal"
                                     data-bs-target="#deletePostModal{{ $post->id }}">
 
-                                <i class="fas fa-trash"></i>
+                                <i class="material-symbols-rounded opacity-10">delete</i>
 
                             </button>
 

@@ -4,50 +4,50 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>UniCampus — Student Information Portal</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <title>@yield('title', 'UniCampus — Student Information Portal')</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+
     <!-- CSS Files -->
     <link rel="stylesheet" href="{{ asset('home_asset/css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('home_asset/css/notification.css') }}">
+    <link rel="stylesheet" href="{{ asset('home_asset/css/home.css') }}">
+    <link rel="stylesheet" href="{{ asset('home_asset/css/post.css') }}">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    {{-- Page-specific styles (used by the Manage Posts page) --}}
+    @stack('styles')
 </head>
 
 <body>
-    {{-- <pre style="background: rgba(27, 185, 27, 0.733);padding:20px;">SESSION SUCCESS: {{ session('success') ?? 'NOTHING HERE' }}</pre> --}}
 
-    <div id="toast"
-        style="
-                position: fixed;
+    <div id="toast" style="
+        position: fixed;
         bottom: 1.5rem;
         left: 50%;
         transform: translateX(-50%);
-
         background: #1a1a2ed0;
         color: #f0f0f4;
-
         min-width: 320px;
         max-width: 420px;
-
         padding: 10px 22px;
         border-radius: 16px;
-
         font-size: 13px;
         font-weight: 500;
         text-align: center;
-
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
-
         z-index: 9999;
-
         transition: opacity 0.3s ease, visibility 0.3s ease;
     ">
         <span id="toastMessage"></span>
     </div>
-
 
 
     <!-- ═══ NAVBAR ═══ -->
@@ -59,22 +59,149 @@
                 <div class="nav-logo-sub">Student Information Portal</div>
             </div>
         </div>
+
         <div class="nav-links">
-            <a href="{{ route('user.dashboard') }}" class="active">Home</a>
-            <a href="{{ route('user.announcement') }}">Announcements</a>
-            <a href="pages/post.html">News</a>
-            <a href="pages/event.html">Events</a>
-            <a href="#">Resources</a>
+            <a href="{{ route('user.dashboard') }}"
+                class="{{ request()->routeIs('user.dashboard') ? 'active' : '' }}">Home</a>
+            <a href="{{ route('announcement.show') }}">Announcements</a>
+            <a href="{{ route('event.show') }}">Events</a>
+            <a href="{{ route('post.index') }}">Posts</a>
         </div>
+
         <div class="nav-right">
             <div class="nav-search">
                 <i class="ti ti-search" aria-hidden="true"></i>
                 <input type="text" placeholder="Search campus info..." id="searchInput" />
             </div>
-            <div class="notif-btn" onclick="showToast('You have 4 unread campus alerts')" title="Notifications">
-                <i class="ti ti-bell" aria-hidden="true"></i>
-                <span class="notif-dot"></span>
-            </div>
+
+            @auth
+
+                <div class="notification-wrapper">
+
+                    {{-- NOTIFICATION BUTTON --}}
+                    <button type="button" class="notif-btn" id="notificationBtn" title="Notifications"
+                        aria-label="Notifications">
+
+                        <i class="ti ti-bell" aria-hidden="true"></i>
+
+                        {{-- Unread dot --}}
+                        @if(auth()->user()->unreadNotifications->count() > 0)
+                            <span class="notif-dot" id="notificationDot"></span>
+                        @endif
+
+                    </button>
+
+
+                    {{-- NOTIFICATION DROPDOWN --}}
+                    <div class="notification-dropdown" id="notificationDropdown">
+
+                        {{-- HEADER --}}
+                        <div class="notification-dropdown-header">
+
+                            <div>
+                                <div class="notification-heading">
+                                    Notifications
+                                </div>
+
+                                <div class="notification-count-text" id="notificationCount">
+                                    {{ auth()->user()->unreadNotifications->count() }}
+                                    unread
+                                </div>
+                            </div>
+
+                            {{-- MARK ALL READ --}}
+                            @if(auth()->user()->unreadNotifications->count() > 0)
+                                <button type="button" class="mark-all-read" id="markAllRead"
+                                    data-url="{{ route('notifications.markAllRead') }}">
+                                    Mark all read
+                                </button>
+                            @endif
+
+                        </div>
+
+
+                        {{-- NOTIFICATION LIST --}}
+                        <div class="notification-list" id="notificationList">
+
+                            @forelse(auth()->user()->notifications->take(10) as $index => $notification)
+
+                                <a href="{{ $notification->data['url'] ?? '#' }}" class="
+                                                            notification-item
+                                                            {{ is_null($notification->read_at) ? 'unread' : '' }}
+                                                            @if($index >= 5)
+                                                                notification-extra hidden-notification
+                                                            @endif
+                                                        ">
+
+                                    {{-- ICON --}}
+                                    <div class="notification-item-icon">
+
+                                        @if(($notification->data['type'] ?? '') === 'post')
+                                            <i class="ti ti-file-text"></i>
+                                        @elseif(($notification->data['type'] ?? '') === 'announcement')
+                                            <i class="ti ti-speakerphone"></i>
+                                        @elseif(($notification->data['type'] ?? '') === 'event')
+                                            <i class="ti ti-calendar-event"></i>
+                                        @else
+                                            <i class="ti ti-bell"></i>
+                                        @endif
+
+                                    </div>
+
+
+                                    {{-- CONTENT --}}
+                                    <div class="notification-item-content">
+
+                                        <div class="notification-item-title">
+                                            {{ $notification->data['title'] ?? 'New notification' }}
+                                        </div>
+
+                                        <div class="notification-item-message">
+                                            {{ $notification->data['message'] ?? '' }}
+                                        </div>
+
+                                        <div class="notification-item-time">
+                                            {{ $notification->created_at->diffForHumans() }}
+                                        </div>
+
+                                    </div>
+
+
+                                    {{-- UNREAD INDICATOR --}}
+                                    @if(is_null($notification->read_at))
+                                        <span class="notification-item-unread"></span>
+                                    @endif
+
+                                </a>
+
+                            @empty
+
+                                <div class="notification-empty">
+                                    <i class="ti ti-bell-off"></i>
+                                    <div>No notifications</div>
+                                    <span>You're all caught up.</span>
+                                </div>
+
+                            @endforelse
+
+                        </div>
+
+
+                        {{-- VIEW ALL --}}
+                        @if(auth()->user()->notifications->count() > 5)
+                            <div class="notification-footer">
+                                <button type="button" id="viewAllNotifications">
+                                    View all notifications
+                                </button>
+                            </div>
+                        @endif
+
+                    </div>
+
+                </div>
+
+            @endauth
+
             <div class="profile-section">
 
                 @guest
@@ -102,7 +229,7 @@
                             </a>
 
                             <a class="dd-row" href="{{ route('manage.post') }}">
-                                <i class="ti ti-list-details t"></i> Posts
+                                <i class="ti ti-list-details"></i> Posts
                             </a>
 
                             <a class="dd-row" href="">
@@ -134,70 +261,254 @@
         </div>
     </nav>
 
-    <!-- ═══ EMERGENCY BAR ═══ -->
-    <div id="emergencyBar">
-        @include('home.emergency_bar')
-    </div>
 
-    <!-- ═══ INFO TICKER ═══ -->
-    <div class="info-ticker">
-        <i class="ti ti-info-circle" aria-hidden="true"></i>
-        <div class="ticker-text" id="tickerText">Senate Building exam schedule updated for Week 12 — check student
-            portal</div>
-        <span class="ticker-all" onclick="showToast('Loading all campus notices...')">View all →</span>
-    </div>
+    {{-- ═══════════════════════════════════════════════════════════════
+    PAGE BODY
 
-    <!-- ═══ HERO ═══ -->
-    <div class="hero">
-        @include('home.hero')
-    </div>
+    If a child view defines @section('page_content') (e.g. Manage
+    Posts), that replaces everything between the navbar and the
+    footer. Otherwise the normal home layout is shown: emergency
+    bar, ticker, hero, main content and sidebar.
+    ═══════════════════════════════════════════════════════════════ --}}
+    @hasSection('page_content')
 
-    <!-- ═══ MAIN LAYOUT ═══ -->
-    <div class="layout">
-        @yield('home_main_content')
+        @yield('page_content')
 
-        <aside class="sidebar">
+    @else
 
-            <!-- Weather -->
-            <div class="weather">
-                <div class="w-title"><i class="ti ti-sun" aria-hidden="true"></i> Campus weather today</div>
-                <div class="w-main">
-                    <div>
-                        <div class="w-temp">31°C</div>
-                        <div class="w-desc">Partly cloudy · Abuja</div>
+        <!-- ═══ EMERGENCY BAR ═══ -->
+        <div id="emergencyBar">
+            @include('home.emergency_bar')
+        </div>
+
+        <!-- ═══ INFO TICKER ═══ -->
+        <div class="info-ticker">
+
+            <i class="ti ti-info-circle" aria-hidden="true"></i>
+
+            <div class="ticker-text" id="tickerText">
+
+                @if($tickerEvents->count())
+
+                    @foreach($tickerEvents as $event)
+
+                        <span class="ticker-item" style="{{ $loop->first ? 'display:inline;' : 'display:none;' }}">
+
+                            {{ $event->title }}
+
+                            @if($event->event_date)
+                                — {{ \Carbon\Carbon::parse($event->event_date)->format('D, M j') }}
+                            @endif
+
+                            @if($event->location)
+                                — {{ $event->location }}
+                            @endif
+
+                        </span>
+
+                    @endforeach
+
+                @else
+
+                    <span class="ticker-item">
+                        No upcoming events at the moment.
+                    </span>
+
+                @endif
+
+            </div>
+
+            <span class="ticker-all" onclick="showToast('Loading all campus events...')">
+                View all →
+            </span>
+
+        </div>
+
+        <!-- ═══ HERO ═══ -->
+        <div class="hero">
+            @include('home.hero')
+        </div>
+
+        <!-- ═══ MAIN LAYOUT ═══ -->
+        <div class="layout">
+            @yield('home_main_content')
+
+            <aside class="sidebar">
+
+                <!-- Weather -->
+                <div class="weather">
+
+                    @if($weather)
+
+                        <div class="w-title">
+                            <i class="ti ti-sun" aria-hidden="true"></i>
+                            Campus weather today
+                        </div>
+
+                        <div class="w-main">
+                            <div>
+                                <div class="w-temp">{{ $weather['temperature'] }}°C</div>
+                                <div class="w-desc">{{ $weather['description'] }} · Abuja</div>
+                            </div>
+
+                            <div class="w-icon">
+                                <i class="ti {{ $weather['icon'] }}" aria-hidden="true"></i>
+                            </div>
+                        </div>
+
+                        <div class="w-grid">
+                            <div class="w-item">
+                                <i class="ti ti-droplet" aria-hidden="true"></i>
+                                {{ $weather['humidity'] }}% humidity
+                            </div>
+
+                            <div class="w-item">
+                                <i class="ti ti-wind" aria-hidden="true"></i>
+                                {{ $weather['wind'] }} km/h
+                            </div>
+
+                            <div class="w-item">
+                                <i class="ti ti-arrow-up" aria-hidden="true"></i>
+                                High: {{ $weather['high'] }}°C
+                            </div>
+
+                            <div class="w-item">
+                                <i class="ti ti-arrow-down" aria-hidden="true"></i>
+                                Low: {{ $weather['low'] }}°C
+                            </div>
+                        </div>
+
+                    @else
+
+                        <div class="w-title">
+                            <i class="ti ti-cloud-off" aria-hidden="true"></i>
+                            Campus weather today
+                        </div>
+
+                        <div class="w-desc">
+                            Weather information is temporarily unavailable.
+                        </div>
+
+                    @endif
+
+                </div>
+
+
+
+                <!-- Recent Posts -->
+                {{-- ================================================= --}}
+                {{-- RECENT POSTS --}}
+                {{-- ================================================= --}}
+
+                <div class="sc recent-posts-card">
+
+                    <div class="sc-title">
+
+                        <i class="ti ti-clock"></i>
+
+                        Recent Verified Posts
+
                     </div>
-                    <div class="w-icon"><i class="ti ti-cloud-sun" aria-hidden="true"></i></div>
+
+
+                    <div class="recent-posts-list">
+
+                        @forelse($recentPosts as $recent)
+
+                                        <a href="{{ route('post_details.show', $recent->slug) }}" class="recent-post">
+
+                                            {{-- IMAGE --}}
+
+                                            @if($recent->featured_image)
+                                                <div class="recent-post-image">
+                                                    <img src="{{ asset('storage/' . $recent->featured_image) }}" alt="{{ $recent->title }}">
+                                                </div>
+                                            @else
+                                                <div class="recent-post-image no-image">
+                                                    <i class="ti ti-photo-off"></i>
+                                                    <span>No image</span>
+                                                </div>
+                                            @endif
+
+                                            {{-- CONTENT --}}
+
+                                            <div class="recent-post-content">
+
+                                                {{-- CATEGORY --}}
+
+                                                <div class="recent-post-category">
+
+                                                    {{ $recent->category->name ?? 'Campus News' }}
+
+                                                </div>
+
+
+                                                {{-- TITLE --}}
+
+                                                <div class="recent-post-title">
+
+                                                    {{ \Illuminate\Support\Str::limit(
+                                $recent->title,
+                                52
+                            ) }}
+
+                                                </div>
+
+
+                                                {{-- META --}}
+
+                                                <div class="recent-post-meta">
+
+                                                    <span>
+                                                        <i class="ti ti-clock"></i>
+                                                        {{ $recent->created_at->diffForHumans() }}
+                                                    </span>
+
+                                                    <span>
+                                                        <i class="ti ti-eye"></i>
+                                                        {{ number_format($recent->views ?? 0) }}
+                                                    </span>
+
+                                                </div>
+
+                                            </div>
+
+                                        </a>
+
+                        @empty
+
+                            <div class="no-posts">
+
+                                <div class="no-posts-icon">
+                                    <i class="ti ti-article-off"></i>
+                                </div>
+
+                                <div>
+                                    No recent posts available.
+                                </div>
+
+                            </div>
+
+                        @endforelse
+
+                    </div>
+
                 </div>
-                <div class="w-grid">
-                    <div class="w-item"><i class="ti ti-droplet" aria-hidden="true"></i> 68% humidity</div>
-                    <div class="w-item"><i class="ti ti-wind" aria-hidden="true"></i> 14 km/h</div>
-                    <div class="w-item"><i class="ti ti-arrow-up" aria-hidden="true"></i> High: 34°C</div>
-                    <div class="w-item"><i class="ti ti-arrow-down" aria-hidden="true"></i> Low: 26°C</div>
+
+
+                <!-- Alert Subscription -->
+                <div class="newsletter">
+                    <div class="nl-title"><i class="ti ti-bell" aria-hidden="true"></i> Alert notifications</div>
+                    <div class="nl-sub">Get emergency alerts and important campus updates sent to your email instantly —
+                        never miss critical information.</div>
+                    <input type="email" class="nl-input" placeholder="student@university.edu.ng" id="emailInput" />
+                    <button class="nl-btn" onclick="subscribe()">Subscribe to alerts</button>
                 </div>
-            </div>
+            </aside>
+        </div>
 
-            <!-- Quick Access -->
-            <div class="sc">
-                <div class="sc-title"><i class="ti ti-apps" aria-hidden="true"></i> Quick access</div>
-                <div id="quickLinks"></div>
-            </div>
+    @endif
 
-            <!-- Recent Posts -->
-            <div class="sc">
-                <div class="sc-title"><i class="ti ti-clock" aria-hidden="true"></i> Recent posts</div>
-                <div id="recentPosts"></div>
-            </div>
-
-            <!-- Alert Subscription -->
-            <div class="newsletter">
-                <div class="nl-title"><i class="ti ti-bell" aria-hidden="true"></i> Alert notifications</div>
-                <div class="nl-sub">Get emergency alerts and important campus updates sent to your email instantly —
-                    never miss critical information.</div>
-                <input type="email" class="nl-input" placeholder="student@university.edu.ng" id="emailInput" />
-                <button class="nl-btn" onclick="subscribe()">Subscribe to alerts</button>
-            </div>
-        </aside>
-    </div>
 
     <!-- ═══ MODAL ═══ -->
     <div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
@@ -210,11 +521,11 @@
                     <i class="ti ti-x" aria-hidden="true"></i>
                 </button>
             </div>
+
             <div class="modal-body">
 
                 @if ($errors->any())
-                    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative"
-                        role="alert"">
+                    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
                         <ul>
                             @foreach ($errors->all() as $error)
                                 <li class="py-2 px-3">{{ $error }}</li>
@@ -222,6 +533,7 @@
                         </ul>
                     </div>
                 @endif
+
                 <form action="{{ route('store.post') }}" method="POST" enctype="multipart/form-data">
                     @csrf
 
@@ -231,8 +543,8 @@
                             name="title" value="{{ old('title') }}"
                             placeholder="E.g. Library extended hours this week..." maxlength="100"
                             oninput="updateCount(this,'tc',100)" />
-                        <div class="char-count"><span
-                                id="tc">{{ old('title') ? strlen(old('title')) : 0 }}</span>/100</div>
+                        <div class="char-count"><span id="tc">{{ old('title') ? strlen(old('title')) : 0 }}</span>/100
+                        </div>
                         @error('title')
                             <small class="text-red-500 small">{{ $message }}</small>
                         @enderror
@@ -244,11 +556,14 @@
                             <select class="form-input @error('category_id') is-invalid @enderror" name="category_id"
                                 id="exampleFormControlSelect1">
                                 <option value="">-- Select Category --</option>
-                                @foreach ($categories as $category)
-                                    <option value="{{ $category->id }}"
-                                        {{ old('category_id') == $category->id ? 'selected' : '' }}>
+                                {{-- ($categories ?? []) prevents an "undefined variable" error on pages whose
+                                controller doesn't pass $categories --}}
+                                @foreach($categories as $category)
+
+                                    <option value="{{ $category->id }}">
                                         {{ $category->name }}
                                     </option>
+
                                 @endforeach
                             </select>
                             @error('category_id')
@@ -271,8 +586,8 @@
                         <textarea class="form-input @error('body') is-invalid @enderror" id="postExcerpt" name="body"
                             placeholder="Write a brief summary of the information you want to share..." maxlength="200"
                             oninput="updateCount(this,'ec',200)">{{ old('body') }}</textarea>
-                        <div class="char-count"><span
-                                id="ec">{{ old('body') ? strlen(old('body')) : 0 }}</span>/200</div>
+                        <div class="char-count"><span id="ec">{{ old('body') ? strlen(old('body')) : 0 }}</span>/200
+                        </div>
                         @error('body')
                             <small class="text-red-500 ">{{ $message }}</small>
                         @enderror
@@ -283,11 +598,11 @@
                     </button>
                 </form>
             </div>
+
             <div class="modal-foot">
                 <button class="btn-cancel" onclick="closeModal()">Cancel</button>
                 <div class="modal-actions">
                     <button class="btn-draft" onclick="showToast('Draft saved!')">Save draft</button>
-
                 </div>
             </div>
         </div>
@@ -304,13 +619,14 @@
             <span>Submit post</span>
         </button>
     @endauth
-    <!-- ═══ MODAL ═══ -->
+
+    <!-- ═══ EXTRA SECTION ═══ -->
     @yield('create_post')
 
     @if ($errors->any() || old('title'))
         <script>
-            document.addEventListener('DOMContentLoaded', function() {
-                document.getElementById('modalOverlay').classList.add('show'); // match whatever class opens your modal
+            document.addEventListener('DOMContentLoaded', function () {
+                document.getElementById('modalOverlay').classList.add('show');
             });
         </script>
     @endif
@@ -357,6 +673,10 @@
     @endif
 
     <script src="{{ asset('home_asset/js/main.js') }}"></script>
+    <script src="{{ asset('home_asset/js/notification.js') }}"></script>
+
+    {{-- Page-specific scripts --}}
+    @stack('scripts')
 
 </body>
 

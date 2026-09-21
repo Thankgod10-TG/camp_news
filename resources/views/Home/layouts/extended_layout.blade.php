@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>UniCampus — Student Information Portal</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,14 +13,18 @@
     <!-- CSS Files -->
     <link rel="stylesheet" href="{{ asset('home_asset/css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('home_asset/css/extended_style.css') }}">
+    <link rel="stylesheet" href="{{ asset('home_asset/css/announcement.css') }}">
+    <link rel="stylesheet" href="{{ asset('home_asset/css/notification.css') }}">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 
 <body>
-    {{-- <pre style="background: rgba(27, 185, 27, 0.733);padding:20px;">SESSION SUCCESS: {{ session('success') ?? 'NOTHING HERE' }}</pre> --}}
+    {{--
+    <pre
+        style="background: rgba(27, 185, 27, 0.733);padding:20px;">SESSION SUCCESS: {{ session('success') ?? 'NOTHING HERE' }}</pre>
+    --}}
 
-    <div id="toast"
-        style="
+    <div id="toast" style="
                 position: fixed;
         bottom: 1.5rem;
         left: 50%;
@@ -63,21 +68,198 @@
         <div class="nav-links">
             <a href="{{ route('user.dashboard') }}"
                 class="{{ request()->routeIs('user.dashboard') ? 'active' : '' }}">Home</a>
-            <a href="{{ route('user.announcement') }}"
-                class="{{ request()->routeIs('user.announcement') ? 'active' : '' }}">Announcements</a>
-            <a href="pages/post.html" class="{{ request()->routeIs('pages.post') ? 'active' : '' }}">News</a>
-            <a href="pages/event.html" class="{{ request()->routeIs('pages.event') ? 'active' : '' }}">Events</a>
-            <a href="#" class="{{ request()->routeIs('resources') ? 'active' : '' }}">Resources</a>
+            <a href="{{ route('announcement.show') }}"
+                class="{{ request()->routeIs('announcement.show') ? 'active' : '' }}">Announcements</a>
+            <a href="{{ route('event.show') }}">Events</a>
+            <a href="{{ route('post.index') }}">Posts</a>
         </div>
         <div class="nav-right">
             <div class="nav-search">
                 <i class="ti ti-search" aria-hidden="true"></i>
                 <input type="text" placeholder="Search campus info..." id="searchInput" />
             </div>
-            <div class="notif-btn" onclick="showToast('You have 4 unread campus alerts')" title="Notifications">
-                <i class="ti ti-bell" aria-hidden="true"></i>
-                <span class="notif-dot"></span>
-            </div>
+            @auth
+
+                <div class="notification-wrapper">
+
+                    {{-- ========================================================= --}}
+                    {{-- NOTIFICATION BUTTON --}}
+                    {{-- ========================================================= --}}
+
+                    <button type="button" class="notif-btn" id="notificationBtn" title="Notifications"
+                        aria-label="Notifications">
+
+                        <i class="ti ti-bell" aria-hidden="true"></i>
+
+                        {{-- Unread dot --}}
+                        @if(auth()->user()->unreadNotifications->count() > 0)
+
+                            <span class="notif-dot" id="notificationDot"></span>
+
+                        @endif
+
+                    </button>
+
+
+                    {{-- ========================================================= --}}
+                    {{-- NOTIFICATION DROPDOWN --}}
+                    {{-- ========================================================= --}}
+
+                    <div class="notification-dropdown" id="notificationDropdown">
+
+                        {{-- ===================================================== --}}
+                        {{-- HEADER --}}
+                        {{-- ===================================================== --}}
+
+                        <div class="notification-dropdown-header">
+
+                            <div>
+
+                                <div class="notification-heading">
+                                    Notifications
+                                </div>
+
+                                <div class="notification-count-text" id="notificationCount">
+                                    {{ auth()->user()->unreadNotifications->count() }}
+                                    unread
+                                </div>
+
+                            </div>
+
+
+                            {{-- MARK ALL READ --}}
+                            @if(auth()->user()->unreadNotifications->count() > 0)
+
+                                <button type="button" class="mark-all-read" id="markAllRead"
+                                    data-url="{{ route('notifications.markAllRead') }}">
+                                    Mark all read
+                                </button>
+
+                            @endif
+
+                        </div>
+
+
+                        {{-- ===================================================== --}}
+                        {{-- NOTIFICATION LIST --}}
+                        {{-- ===================================================== --}}
+
+                        <div class="notification-list" id="notificationList">
+
+                            @forelse(auth()->user()->notifications->take(10) as $index => $notification)
+
+                                <a href="{{ $notification->data['url'] ?? '#' }}" class="
+                                            notification-item
+
+                                            {{ is_null($notification->read_at) ? 'unread' : '' }}
+
+                                            @if($index >= 5)
+                                                notification-extra hidden-notification
+                                            @endif
+                                        ">
+
+                                    {{-- ICON --}}
+                                    <div class="notification-item-icon">
+
+                                        @if(($notification->data['type'] ?? '') === 'post')
+
+                                            <i class="ti ti-file-text"></i>
+
+                                        @elseif(($notification->data['type'] ?? '') === 'announcement')
+
+                                            <i class="ti ti-speakerphone"></i>
+
+                                        @elseif(($notification->data['type'] ?? '') === 'event')
+
+                                            <i class="ti ti-calendar-event"></i>
+
+                                        @else
+
+                                            <i class="ti ti-bell"></i>
+
+                                        @endif
+
+                                    </div>
+
+
+                                    {{-- CONTENT --}}
+                                    <div class="notification-item-content">
+
+                                        <div class="notification-item-title">
+
+                                            {{ $notification->data['title'] ?? 'New notification' }}
+
+                                        </div>
+
+
+                                        <div class="notification-item-message">
+
+                                            {{ $notification->data['message'] ?? '' }}
+
+                                        </div>
+
+
+                                        <div class="notification-item-time">
+
+                                            {{ $notification->created_at->diffForHumans() }}
+
+                                        </div>
+
+                                    </div>
+
+
+                                    {{-- UNREAD INDICATOR --}}
+                                    @if(is_null($notification->read_at))
+
+                                        <span class="notification-item-unread"></span>
+
+                                    @endif
+
+                                </a>
+
+                            @empty
+
+                                <div class="notification-empty">
+
+                                    <i class="ti ti-bell-off"></i>
+
+                                    <div>
+                                        No notifications
+                                    </div>
+
+                                    <span>
+                                        You're all caught up.
+                                    </span>
+
+                                </div>
+
+                            @endforelse
+
+                        </div>
+
+
+                        {{-- ===================================================== --}}
+                        {{-- VIEW ALL --}}
+                        {{-- ===================================================== --}}
+
+                        @if(auth()->user()->notifications->count() > 5)
+
+                            <div class="notification-footer">
+
+                                <button type="button" id="viewAllNotifications">
+                                    View all notifications
+                                </button>
+
+                            </div>
+
+                        @endif
+
+                    </div>
+
+                </div>
+
+
+            @endauth
             <div class="profile-section">
 
                 @guest
@@ -152,7 +334,8 @@
                 <i class="ti ti-alert-circle" aria-hidden="true" style="font-size:13px;"></i>
                 Urgent announcement
             </div>
-            <div class="page-title">Resumption date confirmed: second semester begins June 9, 2026</div>
+            <div class="page-title " style="color:white;">Resumption date confirmed: second semester begins June 9, 2026
+            </div>
             <div class="page-meta">
                 <div class="pm-av">VC</div>
                 <div class="pm-txt">
@@ -187,7 +370,7 @@
 
     @if ($errors->any() || old('title'))
         <script>
-            document.addEventListener('DOMContentLoaded', function() {
+            document.addEventListener('DOMContentLoaded', function () {
                 document.getElementById('modalOverlay').classList.add('show'); // match whatever class opens your modal
             });
         </script>
@@ -235,34 +418,35 @@
     @endif
 
     <script src="{{ asset('home_asset/js/main.js') }}"></script>
+    <script src="{{ asset('home_asset/js/notification.js') }}"></script>
 
 
 
     <script>
         const moreAnn = [{
-                title: 'Water supply interruption — Main campus hostels',
-                date: 'May 28, 2026',
-                tag: 'Critical',
-                tagCls: 'color:#791F1F;background:#FCEBEB;border-color:#F7C1C1;'
-            },
-            {
-                title: 'Scheduled power outage — Engineering faculty today',
-                date: 'May 28, 2026',
-                tag: 'Warning',
-                tagCls: 'color:#633806;background:#FAEEDA;border-color:#FAC775;'
-            },
-            {
-                title: 'Security advisory: increased vigilance near back gate',
-                date: 'May 27, 2026',
-                tag: 'Advisory',
-                tagCls: 'color:#0C447C;background:#E6F1FB;border-color:#B5D4F4;'
-            },
-            {
-                title: 'New subsidised cafeteria opens at Social Sciences',
-                date: 'May 25, 2026',
-                tag: 'Info',
-                tagCls: 'color:#3B6D11;background:#EAF3DE;border-color:#C0DD97;'
-            },
+            title: 'Water supply interruption — Main campus hostels',
+            date: 'May 28, 2026',
+            tag: 'Critical',
+            tagCls: 'color:#791F1F;background:#FCEBEB;border-color:#F7C1C1;'
+        },
+        {
+            title: 'Scheduled power outage — Engineering faculty today',
+            date: 'May 28, 2026',
+            tag: 'Warning',
+            tagCls: 'color:#633806;background:#FAEEDA;border-color:#FAC775;'
+        },
+        {
+            title: 'Security advisory: increased vigilance near back gate',
+            date: 'May 27, 2026',
+            tag: 'Advisory',
+            tagCls: 'color:#0C447C;background:#E6F1FB;border-color:#B5D4F4;'
+        },
+        {
+            title: 'New subsidised cafeteria opens at Social Sciences',
+            date: 'May 25, 2026',
+            tag: 'Info',
+            tagCls: 'color:#3B6D11;background:#EAF3DE;border-color:#C0DD97;'
+        },
         ];
 
         document.getElementById('moreAnn').innerHTML = moreAnn.map(a => `
@@ -279,25 +463,25 @@
     `).join('');
 
         const recent = [{
-                t: 'Postgraduate admission for 2026/2027 now open',
-                d: 'May 24'
-            },
-            {
-                t: 'Library extended hours for examination period',
-                d: 'May 22'
-            },
-            {
-                t: 'Free mental health consultations at health centre',
-                d: 'May 20'
-            },
-            {
-                t: 'NELFUND disbursement — eligible students check portal',
-                d: 'May 18'
-            },
-            {
-                t: 'New hostel allocation portal now live',
-                d: 'May 15'
-            },
+            t: 'Postgraduate admission for 2026/2027 now open',
+            d: 'May 24'
+        },
+        {
+            t: 'Library extended hours for examination period',
+            d: 'May 22'
+        },
+        {
+            t: 'Free mental health consultations at health centre',
+            d: 'May 20'
+        },
+        {
+            t: 'NELFUND disbursement — eligible students check portal',
+            d: 'May 18'
+        },
+        {
+            t: 'New hostel allocation portal now live',
+            d: 'May 15'
+        },
         ];
 
         document.getElementById('recentNotices').innerHTML = recent.map((r, i) => `
@@ -349,6 +533,7 @@
             document.removeEventListener('click', outsideClick);
         }
     </script>
+
 </body>
 
 </html>

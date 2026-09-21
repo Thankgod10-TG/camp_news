@@ -2,12 +2,15 @@
 
 namespace App\Providers;
 
+use App\Models\Admin\Event;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\View;
+use App\Models\Admin\Announcement;
 
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
+     * Register application services.
      */
     public function register(): void
     {
@@ -15,10 +18,10 @@ class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * Bootstrap any application services.
+     * Bootstrap application services.
      */
     public function boot(): void
-    {
-        //
-    }
+{
+   
+}
 }
