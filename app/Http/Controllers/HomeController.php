@@ -6,6 +6,7 @@ use App\Models\Admin\Announcement;
 use App\Models\Category;
 use App\Models\Admin\Event;
 use App\Models\Post;
+use App\Models\PostView;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 
@@ -372,27 +373,59 @@ class HomeController extends Controller
         );
     }
 
-    public function post_detials($slug)
-    {
-        $post = Post::with(['user', 'category'])
-            ->where('slug', $slug)
-            ->whereIn('status', ['pending', 'published'])
-            ->firstOrFail();
+public function post_details($slug)
+{
+    $post = Post::with(['user', 'category'])
+        ->where('slug', $slug)
+        ->whereIn('status', ['pending', 'published'])
+        ->firstOrFail();
 
-        // Increase view count
+    $user = auth()->user();
+
+    /*
+    |--------------------------------------------------------------------------
+    | Count unique user view
+    |--------------------------------------------------------------------------
+    */
+
+    $alreadyViewed = PostView::where('user_id', $user->id)
+        ->where('post_id', $post->id)
+        ->exists();
+
+    if (!$alreadyViewed) {
+
+        PostView::create([
+            'user_id' => $user->id,
+            'post_id' => $post->id,
+        ]);
+
         $post->increment('views');
+    }
 
-        // Get other recent posts
-        $recentPosts = Post::with(['user', 'category'])
-            ->whereIn('status', ['pending', 'published'])
-            ->where('id', '!=', $post->id)
-            ->latest('created_at')
-            ->take(5)
-            ->get();
+    /*
+    |--------------------------------------------------------------------------
+    | Recent Posts
+    |--------------------------------------------------------------------------
+    */
 
-        return view('home.post.post_details', compact(
-            'post',
-            'recentPosts'
-        ));
+    $recentPosts = Post::with(['user', 'category'])
+        ->whereIn('status', ['pending', 'published'])
+        ->where('id', '!=', $post->id)
+        ->latest('created_at')
+        ->take(5)
+        ->get();
+
+    return view('home.post.post_details', compact(
+        'post',
+        'recentPosts'
+    ));
+}
+
+    public function profile()
+    {
+        $user = auth()->user();
+        $user->loadCount('posts');
+
+        return view('home.profile.index', compact('user'));
     }
 }

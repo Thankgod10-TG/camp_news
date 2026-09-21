@@ -387,9 +387,13 @@
             grid-template-columns: 50px minmax(0, 1fr);
         }
 
+    
         .moderation-actions {
-            grid-column: 2;
-            justify-content: flex-start;
+            display: flex;
+            flex-direction: row;
+            width: 250px;
+            justify-content: center;
+            
         }
 
     }
@@ -425,14 +429,6 @@
             </p>
 
         </div>
-
-
-        <div class="moderation-header-icon bg-gradient-primary">
-
-            <i class="fas fa-shield-alt"></i>
-
-        </div>
-
     </div>
 
 
@@ -750,7 +746,7 @@
                                     ?? $post->description
                                     ?? ''
                                 ),
-                                160
+                                60
                             ) }}
 
                         </div>

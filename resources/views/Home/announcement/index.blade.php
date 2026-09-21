@@ -7,6 +7,16 @@
     {{-- PAGE HEADER --}}
     <div class="page-header">
 
+                <a href="javascript:void(0)"
+               onclick="window.history.back()"
+               class="back-button" style="margin-top: 30px">
+
+                <i class="ti ti-arrow-left"></i>
+
+                Back
+
+            </a>
+
         <div>
             <h1 class="page-title">
                 Announcements

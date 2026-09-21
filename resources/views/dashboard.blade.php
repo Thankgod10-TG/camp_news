@@ -15,11 +15,6 @@
                     <i class="ti ti-alert-triangle" aria-hidden="true"></i>
                     Active alerts requiring your attention
                 </div>
-
-                <button class="view-all-btn" type="button" onclick="showToast('Loading all emergency alerts...')">
-                    View all alerts
-                </button>
-
             </div>
 
             @if($emergencyAlerts->count())

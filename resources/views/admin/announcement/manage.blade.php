@@ -25,7 +25,7 @@
                         </div>
                     </div>
                     <div class="card-body px-0 pb-2">
-                        <div class="table-responsive overflow-visible p-0">
+                        <div class="table-responsive announcement-table-wrapper p-0">
                             <table class="table align-items-center mb-0">
                                 <thead>
                                     <tr>
@@ -65,8 +65,9 @@
                                                     </div>
                                                     <div class="d-flex flex-column justify-content-center">
                                                         <h6 class="mb-0 text-sm">{{ $announcement->title }}</h6>
-                                                        <p class="text-xs text-secondary mb-0">
-                                                            {{ Str::limit(strip_tags($announcement->body), 100) }}</p>
+<p class="text-xs text-secondary mb-0 announcement-description">
+    {{ Str::limit(strip_tags($announcement->body), 60, '...') }}
+</p>
                                                     </div>
                                                 </div>
                                             </td>

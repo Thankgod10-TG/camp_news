@@ -2,1259 +2,1247 @@
 
 @section('home_main_content')
 
-<div class="posts-page">
+    <div class="posts-page">
 
-    {{-- ========================================================= --}}
-    {{-- PAGE HEADER --}}
-    {{-- ========================================================= --}}
+        {{-- ========================================================= --}}
+        {{-- PAGE HEADER --}}
+        {{-- ========================================================= --}}
 
-    <div class="page-header">
+        <div class="page-header">
 
-        <div>
+            <div>
 
-            <a href="javascript:void(0)"
-               onclick="window.history.back()"
-               class="back-button">
+                <a href="javascript:void(0)" onclick="window.history.back()" class="back-button" style="margin-top: 30px;">
 
-                <i class="ti ti-arrow-left"></i>
-                Back
+                    <i class="ti ti-arrow-left"></i>
+                    Back
 
-            </a>
+                </a>
 
-            <h1 class="page-title">
-                Campus Posts
-            </h1>
+                <h1 class="page-title">
+                    Campus Posts
+                </h1>
 
-            <p class="page-subtitle">
-                Discover the latest posts, updates, information and activities shared across campus.
-            </p>
+                <p class="page-subtitle">
+                    Discover the latest posts, updates, information and activities shared across campus.
+                </p>
 
-        </div>
+            </div>
 
-        <div class="post-count">
+            <div class="post-count">
 
-            {{ $posts->total() }}
+                {{ $posts->total() }}
 
-            {{ $posts->total() == 1 ? 'Post' : 'Posts' }}
+                {{ $posts->total() == 1 ? 'Post' : 'Posts' }}
 
-        </div>
-
-    </div>
-
-
-    {{-- ========================================================= --}}
-    {{-- POSTS --}}
-    {{-- ========================================================= --}}
-
-    @if($posts->count())
-
-        <div class="post-list">
-
-            @foreach($posts as $post)
-
-                <article class="post-card">
-
-                    {{-- ================================================= --}}
-                    {{-- IMAGE --}}
-                    {{-- ================================================= --}}
-
-                    @if($post->featured_image)
-
-                        <div class="post-image">
-
-                            <img
-                                src="{{ asset('storage/' . $post->featured_image) }}"
-                                alt="{{ $post->title }}"
-                            >
-
-                        </div>
-
-                    @else
-
-                        <div class="post-image post-placeholder">
-
-                            <i class="ti ti-article"></i>
-
-                        </div>
-
-                    @endif
-
-
-                    {{-- ================================================= --}}
-                    {{-- CONTENT --}}
-                    {{-- ================================================= --}}
-
-                    <div class="post-content">
-
-
-                        {{-- ================================================= --}}
-                        {{-- CATEGORY + STATUS --}}
-                        {{-- ================================================= --}}
-
-                        <div class="post-tags">
-
-                            {{-- CATEGORY --}}
-
-                            @if($post->category)
-
-                                <span class="post-category">
-
-                                    {{ $post->category->name }}
-
-                                </span>
-
-                            @else
-
-                                <span class="post-category">
-                                    Campus News
-                                </span>
-
-                            @endif
-
-
-                            {{-- STATUS --}}
-
-                            @if($post->status === 'published')
-
-                                <span class="post-status status-verified">
-
-                                    <i class="ti ti-circle-check"></i>
-
-                                    Verified
-
-                                </span>
-
-                            @elseif($post->status === 'pending')
-
-                                <span class="post-status status-pending">
-
-                                    <i class="ti ti-clock"></i>
-
-                                    Pending Verification
-
-                                </span>
-
-                            @elseif($post->status === 'rejected')
-
-                                <span class="post-status status-rejected">
-
-                                    <i class="ti ti-x"></i>
-
-                                    Not Verified
-
-                                </span>
-
-                            @endif
-
-                        </div>
-
-
-                        {{-- ================================================= --}}
-                        {{-- TITLE --}}
-                        {{-- ================================================= --}}
-
-                        <h2 class="post-title">
-
-                            <a href="{{ route('post.show', $post->slug) }}">
-
-                                {{ $post->title }}
-
-                            </a>
-
-                        </h2>
-
-
-                        {{-- ================================================= --}}
-                        {{-- EXCERPT --}}
-                        {{-- ================================================= --}}
-
-                        <p class="post-excerpt">
-
-                            {{ \Illuminate\Support\Str::limit(
-                                strip_tags($post->body),
-                                250
-                            ) }}
-
-                        </p>
-
-
-                        {{-- ================================================= --}}
-                        {{-- POST INFORMATION --}}
-                        {{-- ================================================= --}}
-
-                        <div class="post-information">
-
-
-                            {{-- AUTHOR --}}
-
-                            <div class="post-info">
-
-                                <div class="post-info-icon">
-
-                                    <i class="ti ti-user"></i>
-
-                                </div>
-
-                                <div>
-
-                                    <div class="post-info-label">
-                                        Author
-                                    </div>
-
-                                    <div class="post-info-value">
-
-                                        {{ $post->user->name ?? 'Campus Administration' }}
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-
-                            {{-- DATE --}}
-
-                            <div class="post-info">
-
-                                <div class="post-info-icon">
-
-                                    <i class="ti ti-calendar"></i>
-
-                                </div>
-
-                                <div>
-
-                                    <div class="post-info-label">
-                                        Posted
-                                    </div>
-
-                                    <div class="post-info-value">
-
-                                        {{ $post->created_at->format('M d, Y') }}
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-
-                            {{-- VIEWS --}}
-
-                            <div class="post-info">
-
-                                <div class="post-info-icon">
-
-                                    <i class="ti ti-eye"></i>
-
-                                </div>
-
-                                <div>
-
-                                    <div class="post-info-label">
-                                        Views
-                                    </div>
-
-                                    <div class="post-info-value">
-
-                                        {{ number_format($post->views ?? 0) }}
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-
-                            {{-- LIKES --}}
-
-                            <div class="post-info">
-
-                                <div class="post-info-icon">
-
-                                    <i class="ti ti-heart"></i>
-
-                                </div>
-
-                                <div>
-
-                                    <div class="post-info-label">
-                                        Likes
-                                    </div>
-
-                                    <div class="post-info-value">
-
-                                        {{ number_format($post->likes ?? 0) }}
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-
-                        </div>
-
-
-                        {{-- ================================================= --}}
-                        {{-- FOOTER --}}
-                        {{-- ================================================= --}}
-
-                        <div class="post-footer">
-
-
-                            <div class="post-author">
-
-                                <div class="author-avatar">
-
-                                    {{ strtoupper(
-                                        substr(
-                                            $post->user->name ?? 'U',
-                                            0,
-                                            2
-                                        )
-                                    ) }}
-
-                                </div>
-
-
-                                <div>
-
-                                    <div class="author-name">
-
-                                        {{ $post->user->name ?? 'Campus Administration' }}
-
-                                    </div>
-
-                                    <div class="post-date-created">
-
-                                        Posted
-                                        {{ $post->created_at->format('M d, Y') }}
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-
-                            {{-- VIEW POST --}}
-
-                            <a
-                                href="{{ route('post_details.show', $post->slug) }}"
-                                class="view-post"
-                            >
-
-                                View Post
-
-                                <i class="ti ti-arrow-right"></i>
-
-                            </a>
-
-                        </div>
-
-
-                    </div>
-
-                </article>
-
-            @endforeach
+            </div>
 
         </div>
 
 
         {{-- ========================================================= --}}
-        {{-- PAGINATION --}}
+        {{-- POSTS --}}
         {{-- ========================================================= --}}
 
-        <div class="post-pagination">
+        @if($posts->count())
 
-            {{ $posts->links() }}
+            <div class="post-list">
 
-        </div>
+                @foreach($posts as $post)
+
+                    <article class="post-card">
+
+                        {{-- ================================================= --}}
+                        {{-- IMAGE --}}
+                        {{-- ================================================= --}}
+
+                        @if($post->featured_image)
+
+                            <div class="post-image">
+
+                                <img src="{{ asset('storage/' . $post->featured_image) }}" alt="{{ $post->title }}">
+
+                            </div>
+
+                        @else
+
+                            <div class="post-image post-placeholder">
+
+                                <i class="ti ti-article"></i>
+
+                            </div>
+
+                        @endif
 
 
-    @else
+                        {{-- ================================================= --}}
+                        {{-- CONTENT --}}
+                        {{-- ================================================= --}}
+
+                        <div class="post-content">
 
 
-        {{-- ========================================================= --}}
-        {{-- EMPTY STATE --}}
-        {{-- ========================================================= --}}
+                            {{-- ================================================= --}}
+                            {{-- CATEGORY + STATUS --}}
+                            {{-- ================================================= --}}
 
-        <div class="empty-posts">
+                            <div class="post-tags">
 
-            <div class="empty-icon">
+                                {{-- CATEGORY --}}
 
-                <i class="ti ti-article-off"></i>
+                                @if($post->category)
+
+                                    <span class="post-category">
+
+                                        {{ $post->category->name }}
+
+                                    </span>
+
+                                @else
+
+                                    <span class="post-category">
+                                        Campus News
+                                    </span>
+
+                                @endif
+
+
+                                {{-- STATUS --}}
+
+                                @if($post->status === 'published')
+
+                                    <span class="post-status status-verified">
+
+                                        <i class="ti ti-circle-check"></i>
+
+                                        Verified
+
+                                    </span>
+
+                                @elseif($post->status === 'pending')
+
+                                    <span class="post-status status-pending">
+
+                                        <i class="ti ti-clock"></i>
+
+                                        Pending Verification
+
+                                    </span>
+
+                                @elseif($post->status === 'rejected')
+
+                                    <span class="post-status status-rejected">
+
+                                        <i class="ti ti-x"></i>
+
+                                        Not Verified
+
+                                    </span>
+
+                                @endif
+
+                            </div>
+
+
+                            {{-- ================================================= --}}
+                            {{-- TITLE --}}
+                            {{-- ================================================= --}}
+
+                            <h2 class="post-title">
+
+                                <a href="{{ route('post_details.show', $post->slug) }}">
+
+                                    {{ $post->title }}
+
+                                </a>
+
+                            </h2>
+
+
+                            {{-- ================================================= --}}
+                            {{-- EXCERPT --}}
+                            {{-- ================================================= --}}
+
+                            <p class="post-excerpt">
+
+                                {{ \Illuminate\Support\Str::limit(
+                        strip_tags($post->body),
+                        250
+                    ) }}
+
+                            </p>
+
+
+                            {{-- ================================================= --}}
+                            {{-- POST INFORMATION --}}
+                            {{-- ================================================= --}}
+
+                            <div class="post-information">
+
+
+                                {{-- AUTHOR --}}
+
+                                <div class="post-info">
+
+                                    <div class="post-info-icon">
+
+                                        <i class="ti ti-user"></i>
+
+                                    </div>
+
+                                    <div>
+
+                                        <div class="post-info-label">
+                                            Author
+                                        </div>
+
+                                        <div class="post-info-value">
+
+                                            {{ $post->user->name ?? 'Campus Administration' }}
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                {{-- DATE --}}
+
+                                <div class="post-info">
+
+                                    <div class="post-info-icon">
+
+                                        <i class="ti ti-calendar"></i>
+
+                                    </div>
+
+                                    <div>
+
+                                        <div class="post-info-label">
+                                            Posted
+                                        </div>
+
+                                        <div class="post-info-value">
+
+                                            {{ $post->created_at->format('M d, Y') }}
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                {{-- VIEWS --}}
+
+                                <div class="post-info">
+
+                                    <div class="post-info-icon">
+
+                                        <i class="ti ti-eye"></i>
+
+                                    </div>
+
+                                    <div>
+
+                                        <div class="post-info-label">
+                                            Views
+                                        </div>
+
+                                        <div class="post-info-value">
+
+                                            {{ number_format($post->views ?? 0) }}
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                {{-- LIKES --}}
+
+                                <div class="post-info">
+
+                                    <button type="button" class="post-info-icon like-post-btn" data-post-id="{{ $post->id }}"
+                                        style="border:none;background:none;cursor:pointer;padding:0;">
+
+                                        <i class="ti ti-heart"></i>
+
+                                    </button>
+
+                                    <div>
+
+                                        <div class="post-info-label">
+                                            Likes
+                                        </div>
+
+                                        <div class="post-info-value">
+
+                                            <span id="likes-count-{{ $post->id }}">
+                                                {{ number_format($post->likes ?? 0) }}
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                            </div>
+
+
+                            {{-- ================================================= --}}
+                            {{-- FOOTER --}}
+                            {{-- ================================================= --}}
+
+                            <div class="post-footer">
+
+
+                                <div class="post-author">
+
+                                    <div class="author-avatar">
+
+                                        {{ strtoupper(
+                        substr(
+                            $post->user->name ?? 'U',
+                            0,
+                            2
+                        )
+                    ) }}
+
+                                    </div>
+
+
+                                    <div>
+
+                                        <div class="author-name">
+
+                                            {{ $post->user->name ?? 'Campus Administration' }}
+
+                                        </div>
+
+                                        <div class="post-date-created">
+
+                                            Posted
+                                            {{ $post->created_at->format('M d, Y') }}
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                {{-- VIEW POST --}}
+
+                                <a href="{{ route('post_details.show', $post->slug) }}" class="view-post">
+
+                                    View Post
+
+                                    <i class="ti ti-arrow-right"></i>
+
+                                </a>
+
+                            </div>
+
+
+                        </div>
+
+                    </article>
+
+                @endforeach
 
             </div>
 
 
-            <h2>
-                No posts available
-            </h2>
+            {{-- ========================================================= --}}
+            {{-- PAGINATION --}}
+            {{-- ========================================================= --}}
 
+            <div class="post-pagination">
 
-            <p>
+                {{ $posts->links() }}
 
-                There are currently no campus posts available.
+            </div>
 
-                Please check back later for new campus information and updates.
 
-            </p>
+        @else
 
 
-            <a
-                href="{{ route('user.dashboard') }}"
-                class="back-home"
-            >
+            {{-- ========================================================= --}}
+            {{-- EMPTY STATE --}}
+            {{-- ========================================================= --}}
 
-                Back to Home
+            <div class="empty-posts">
 
-            </a>
+                <div class="empty-icon">
 
-        </div>
+                    <i class="ti ti-article-off"></i>
 
-    @endif
+                </div>
 
-</div>
 
+                <h2>
+                    No posts available
+                </h2>
 
-<style>
 
-/* =========================================================
-   POSTS PAGE
-========================================================= */
+                <p>
 
-.posts-page {
+                    There are currently no campus posts available.
 
-    width: 100%;
+                    Please check back later for new campus information and updates.
 
-    max-width: 1100px;
+                </p>
 
-    margin: 0 auto;
 
-    box-sizing: border-box;
+                <a href="{{ route('user.dashboard') }}" class="back-home">
 
-}
+                    Back to Home
 
+                </a>
 
-/* =========================================================
-   HEADER
-========================================================= */
+            </div>
 
-.page-header {
+        @endif
 
-    display: flex;
+    </div>
 
-    align-items: flex-end;
 
-    justify-content: space-between;
+    <style>
+        /* =========================================================
+           POSTS PAGE
+        ========================================================= */
 
-    gap: 20px;
+        .posts-page {
 
-    margin-bottom: 28px;
+            width: 100%;
 
-}
+            max-width: 1100px;
 
+            margin: 0 auto;
 
-.page-title {
+            box-sizing: border-box;
 
-    margin: 12px 0 6px;
+        }
 
-    font-size: 30px;
 
-    font-weight: 800;
+        /* =========================================================
+           HEADER
+        ========================================================= */
 
-    color: #171717;
+        .page-header {
 
-}
+            display: flex;
 
+            align-items: flex-end;
 
-.page-subtitle {
+            justify-content: space-between;
 
-    margin: 0;
+            gap: 20px;
 
-    color: #6b7280;
+            margin-bottom: 28px;
 
-    font-size: 14px;
+        }
 
-    line-height: 1.6;
 
-}
+        .page-title {
 
+            margin: 12px 0 6px;
 
-.post-count {
+            font-size: 30px;
 
-    background: #fcebed;
+            font-weight: 800;
 
-    color: #c8102e;
+            color: #171717;
 
-    padding: 9px 14px;
+        }
 
-    border-radius: 20px;
 
-    font-size: 13px;
+        .page-subtitle {
 
-    font-weight: 700;
+            margin: 0;
 
-    white-space: nowrap;
+            color: #6b7280;
 
-}
+            font-size: 14px;
 
+            line-height: 1.6;
 
-/* =========================================================
-   BACK BUTTON
-========================================================= */
+        }
 
-.back-button {
 
-    display: inline-flex;
+        .post-count {
 
-    align-items: center;
+            background: #fcebed;
 
-    gap: 6px;
+            color: #c8102e;
 
-    padding: 7px 11px;
+            padding: 9px 14px;
 
-    background: #ffffff;
+            border-radius: 20px;
 
-    border: 1px solid #e5e7eb;
+            font-size: 13px;
 
-    border-radius: 7px;
+            font-weight: 700;
 
-    color: #475569;
+            white-space: nowrap;
 
-    text-decoration: none;
+        }
 
-    font-size: 11px;
 
-    font-weight: 700;
+        /* =========================================================
+           BACK BUTTON
+        ========================================================= */
 
-}
+        .back-button {
 
+            display: inline-flex;
 
-.back-button:hover {
+            align-items: center;
 
-    background: #f8fafc;
+            gap: 6px;
 
-    color: #c8102e;
+            padding: 7px 11px;
 
-}
+            background: #ffffff;
 
+            border: 1px solid #e5e7eb;
 
-/* =========================================================
-   POST LIST
-========================================================= */
+            border-radius: 7px;
 
-.post-list {
+            color: #475569;
 
-    display: flex;
+            text-decoration: none;
 
-    flex-direction: column;
+            font-size: 11px;
 
-    gap: 18px;
+            font-weight: 700;
 
-}
+        }
 
 
-/* =========================================================
-   POST CARD
-========================================================= */
+        .back-button:hover {
 
-.post-card {
+            background: #f8fafc;
 
-    display: flex;
+            color: #c8102e;
 
-    width: 100%;
+        }
 
-    min-width: 0;
 
-    overflow: hidden;
+        /* =========================================================
+           POST LIST
+        ========================================================= */
 
-    background: #ffffff;
+        .post-list {
 
-    border: 1px solid #e5e7eb;
+            display: flex;
 
-    border-radius: 14px;
+            flex-direction: column;
 
-    transition: .2s ease;
+            gap: 18px;
 
-    box-sizing: border-box;
+        }
 
-}
 
+        /* =========================================================
+           POST CARD
+        ========================================================= */
 
-.post-card:hover {
+        .post-card {
 
-    border-color: #d1d5db;
+            display: flex;
 
-    box-shadow: 0 8px 25px rgba(0, 0, 0, .06);
+            width: 100%;
 
-}
+            min-width: 0;
 
+            overflow: hidden;
 
-/* =========================================================
-   IMAGE
-========================================================= */
+            background: #ffffff;
 
-.post-image {
+            border: 1px solid #e5e7eb;
 
-    width: 250px;
+            border-radius: 14px;
 
-    min-width: 250px;
+            transition: .2s ease;
 
-    height: 260px;
+            box-sizing: border-box;
 
-    overflow: hidden;
+        }
 
-    background: #f5f5f5;
 
-}
+        .post-card:hover {
 
+            border-color: #d1d5db;
 
-.post-image img {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, .06);
 
-    width: 100%;
+        }
 
-    height: 100%;
 
-    display: block;
+        /* =========================================================
+           IMAGE
+        ========================================================= */
 
-    object-fit: cover;
+        .post-image {
 
-}
+            width: 250px;
 
+            min-width: 250px;
 
-.post-placeholder {
+            height: 260px;
 
-    display: flex;
+            overflow: hidden;
 
-    align-items: center;
+            background: #f5f5f5;
 
-    justify-content: center;
+        }
 
-    background: linear-gradient(
-        135deg,
-        #172554,
-        #c8102e
-    );
 
-    color: #ffffff;
+        .post-image img {
 
-    font-size: 55px;
+            width: 100%;
 
-}
+            height: 100%;
 
+            display: block;
 
-/* =========================================================
-   CONTENT
-========================================================= */
+            object-fit: cover;
 
-.post-content {
+        }
 
-    flex: 1;
 
-    min-width: 0;
+        .post-placeholder {
 
-    padding: 22px 24px;
+            display: flex;
 
-    display: flex;
+            align-items: center;
 
-    flex-direction: column;
+            justify-content: center;
 
-    box-sizing: border-box;
+            background: linear-gradient(135deg,
+                    #172554,
+                    #c8102e);
 
-}
+            color: #ffffff;
 
+            font-size: 55px;
 
-/* =========================================================
-   CATEGORY + STATUS TAGS
-========================================================= */
+        }
 
-.post-tags {
 
-    display: flex;
+        /* =========================================================
+           CONTENT
+        ========================================================= */
 
-    align-items: center;
+        .post-content {
 
-    flex-wrap: wrap;
+            flex: 1;
 
-    gap: 7px;
+            min-width: 0;
 
-    margin-bottom: 10px;
+            padding: 22px 24px;
 
-}
+            display: flex;
 
+            flex-direction: column;
 
-.post-category,
-.post-status {
+            box-sizing: border-box;
 
-    display: inline-flex;
+        }
 
-    align-items: center;
 
-    gap: 5px;
+        /* =========================================================
+           CATEGORY + STATUS TAGS
+        ========================================================= */
 
-    width: fit-content;
+        .post-tags {
 
-    padding: 5px 9px;
+            display: flex;
 
-    border-radius: 14px;
+            align-items: center;
 
-    font-size: 10px;
+            flex-wrap: wrap;
 
-    font-weight: 700;
+            gap: 7px;
 
-    line-height: 1.2;
+            margin-bottom: 10px;
 
-}
+        }
 
 
-/* CATEGORY */
+        .post-category,
+        .post-status {
 
-.post-category {
+            display: inline-flex;
 
-    background: #edf6ff;
+            align-items: center;
 
-    border: 1px solid #b8d8f7;
+            gap: 5px;
 
-    color: #1765aa;
+            width: fit-content;
 
-}
+            padding: 5px 9px;
 
+            border-radius: 14px;
 
-/* VERIFIED */
+            font-size: 10px;
 
-.status-verified {
+            font-weight: 700;
 
-    background: #ecfdf5;
+            line-height: 1.2;
 
-    border: 1px solid #bbf7d0;
+        }
 
-    color: #047857;
 
-}
+        /* CATEGORY */
 
+        .post-category {
 
-/* PENDING */
+            background: #edf6ff;
 
-.status-pending {
+            border: 1px solid #b8d8f7;
 
-    background: #fff7ed;
+            color: #1765aa;
 
-    border: 1px solid #fed7aa;
+        }
 
-    color: #c2410c;
 
-}
+        /* VERIFIED */
 
+        .status-verified {
 
-/* REJECTED */
+            background: #ecfdf5;
 
-.status-rejected {
+            border: 1px solid #bbf7d0;
 
-    background: #fef2f2;
+            color: #047857;
 
-    border: 1px solid #fecaca;
+        }
 
-    color: #b91c1c;
 
-}
+        /* PENDING */
 
+        .status-pending {
 
-.post-status i {
+            background: #fff7ed;
 
-    font-size: 12px;
+            border: 1px solid #fed7aa;
 
-}
+            color: #c2410c;
 
+        }
 
-/* =========================================================
-   TITLE
-========================================================= */
 
-.post-title {
+        /* REJECTED */
 
-    margin: 0 0 10px;
+        .status-rejected {
 
-    font-size: 21px;
+            background: #fef2f2;
 
-    line-height: 1.35;
+            border: 1px solid #fecaca;
 
-    font-weight: 800;
+            color: #b91c1c;
 
-}
+        }
 
 
-.post-title a {
+        .post-status i {
 
-    color: #171717;
+            font-size: 12px;
 
-    text-decoration: none;
+        }
 
-}
 
+        /* =========================================================
+           TITLE
+        ========================================================= */
 
-.post-title a:hover {
+        .post-title {
 
-    color: #c8102e;
+            margin: 0 0 10px;
 
-}
+            font-size: 21px;
 
+            line-height: 1.35;
 
-/* =========================================================
-   EXCERPT
-========================================================= */
+            font-weight: 800;
 
-.post-excerpt {
+        }
 
-    margin: 0;
 
-    color: #6b7280;
+        .post-title a {
 
-    font-size: 14px;
+            color: #171717;
 
-    line-height: 1.7;
+            text-decoration: none;
 
-}
+        }
 
 
-/* =========================================================
-   POST INFORMATION
-========================================================= */
+        .post-title a:hover {
 
-.post-information {
+            color: #c8102e;
 
-    display: grid;
+        }
 
-    grid-template-columns: repeat(2, 1fr);
 
-    gap: 10px;
+        /* =========================================================
+           EXCERPT
+        ========================================================= */
 
-    margin-top: 17px;
+        .post-excerpt {
 
-}
+            margin: 0;
 
+            color: #6b7280;
 
-.post-info {
+            font-size: 14px;
 
-    display: flex;
+            line-height: 1.7;
 
-    align-items: center;
+        }
 
-    gap: 8px;
 
-    min-width: 0;
+        /* =========================================================
+           POST INFORMATION
+        ========================================================= */
 
-}
+        .post-information {
 
+            display: grid;
 
-.post-info-icon {
+            grid-template-columns: repeat(2, 1fr);
 
-    width: 30px;
+            gap: 10px;
 
-    height: 30px;
+            margin-top: 17px;
 
-    flex-shrink: 0;
+        }
 
-    display: flex;
 
-    align-items: center;
+        .post-info {
 
-    justify-content: center;
+            display: flex;
 
-    background: #fff1f2;
+            align-items: center;
 
-    border-radius: 7px;
+            gap: 8px;
 
-    color: #c8102e;
+            min-width: 0;
 
-    font-size: 14px;
+        }
 
-}
 
+        .post-info-icon {
 
-.post-info-label {
+            width: 30px;
 
-    font-size: 9px;
+            height: 30px;
 
-    font-weight: 700;
+            flex-shrink: 0;
 
-    color: #9ca3af;
+            display: flex;
 
-    text-transform: uppercase;
+            align-items: center;
 
-    letter-spacing: .03em;
+            justify-content: center;
 
-}
+            background: #fff1f2;
 
+            border-radius: 7px;
 
-.post-info-value {
+            color: #c8102e;
 
-    margin-top: 2px;
+            font-size: 14px;
 
-    font-size: 11px;
+        }
 
-    color: #374151;
 
-    font-weight: 600;
+        .post-info-label {
 
-    line-height: 1.3;
+            font-size: 9px;
 
-    overflow: hidden;
+            font-weight: 700;
 
-    text-overflow: ellipsis;
+            color: #9ca3af;
 
-}
+            text-transform: uppercase;
 
+            letter-spacing: .03em;
 
-/* =========================================================
-   FOOTER
-========================================================= */
+        }
 
-.post-footer {
 
-    margin-top: auto;
+        .post-info-value {
 
-    padding-top: 18px;
+            margin-top: 2px;
 
-    display: flex;
+            font-size: 11px;
 
-    align-items: center;
+            color: #374151;
 
-    justify-content: space-between;
+            font-weight: 600;
 
-    gap: 15px;
+            line-height: 1.3;
 
-}
+            overflow: hidden;
 
+            text-overflow: ellipsis;
 
-.post-author {
+        }
 
-    display: flex;
 
-    align-items: center;
+        /* =========================================================
+           FOOTER
+        ========================================================= */
 
-    gap: 9px;
+        .post-footer {
 
-}
+            margin-top: auto;
 
+            padding-top: 18px;
 
-.author-avatar {
+            display: flex;
 
-    width: 36px;
+            align-items: center;
 
-    height: 36px;
+            justify-content: space-between;
 
-    flex-shrink: 0;
+            gap: 15px;
 
-    display: flex;
+        }
 
-    align-items: center;
 
-    justify-content: center;
+        .post-author {
 
-    border-radius: 50%;
+            display: flex;
 
-    background: #172554;
+            align-items: center;
 
-    color: #ffffff;
+            gap: 9px;
 
-    font-size: 10px;
+        }
 
-    font-weight: 800;
 
-}
+        .author-avatar {
 
+            width: 36px;
 
-.author-name {
+            height: 36px;
 
-    font-size: 11px;
+            flex-shrink: 0;
 
-    font-weight: 700;
+            display: flex;
 
-    color: #374151;
+            align-items: center;
 
-}
+            justify-content: center;
 
+            border-radius: 50%;
 
-.post-date-created {
+            background: #172554;
 
-    margin-top: 2px;
+            color: #ffffff;
 
-    font-size: 10px;
+            font-size: 10px;
 
-    color: #9ca3af;
+            font-weight: 800;
 
-}
+        }
 
 
-/* =========================================================
-   VIEW BUTTON
-========================================================= */
+        .author-name {
 
-.view-post {
+            font-size: 11px;
 
-    display: inline-flex;
+            font-weight: 700;
 
-    align-items: center;
+            color: #374151;
 
-    gap: 7px;
+        }
 
-    padding: 10px 15px;
 
-    background: #c8102e;
+        .post-date-created {
 
-    color: #ffffff;
+            margin-top: 2px;
 
-    border-radius: 7px;
+            font-size: 10px;
 
-    font-size: 12px;
+            color: #9ca3af;
 
-    font-weight: 700;
+        }
 
-    text-decoration: none;
 
-    transition: .2s ease;
+        /* =========================================================
+           VIEW BUTTON
+        ========================================================= */
 
-    white-space: nowrap;
+        .view-post {
 
-}
+            display: inline-flex;
 
+            align-items: center;
 
-.view-post:hover {
+            gap: 7px;
 
-    background: #a50d25;
+            padding: 10px 15px;
 
-    color: #ffffff;
+            background: #c8102e;
 
-}
+            color: #ffffff;
 
+            border-radius: 7px;
 
-.view-post i {
+            font-size: 12px;
 
-    font-size: 15px;
+            font-weight: 700;
 
-}
+            text-decoration: none;
 
+            transition: .2s ease;
 
-/* =========================================================
-   PAGINATION
-========================================================= */
+            white-space: nowrap;
 
-.post-pagination {
+        }
 
-    margin-top: 30px;
 
-    display: flex;
+        .view-post:hover {
 
-    justify-content: center;
+            background: #a50d25;
 
-}
+            color: #ffffff;
 
+        }
 
-/* =========================================================
-   EMPTY STATE
-========================================================= */
 
-.empty-posts {
+        .view-post i {
 
-    padding: 70px 20px;
+            font-size: 15px;
 
-    text-align: center;
+        }
 
-    background: #ffffff;
 
-    border: 1px solid #e5e7eb;
+        /* =========================================================
+           PAGINATION
+        ========================================================= */
 
-    border-radius: 14px;
+        .post-pagination {
 
-}
+            margin-top: 30px;
 
+            display: flex;
 
-.empty-icon {
+            justify-content: center;
 
-    font-size: 50px;
+        }
 
-    color: #c8102e;
 
-    margin-bottom: 15px;
+        /* =========================================================
+           EMPTY STATE
+        ========================================================= */
 
-}
+        .empty-posts {
 
+            padding: 70px 20px;
 
-.empty-posts h2 {
+            text-align: center;
 
-    margin: 0 0 8px;
+            background: #ffffff;
 
-    font-size: 21px;
+            border: 1px solid #e5e7eb;
 
-}
+            border-radius: 14px;
 
+        }
 
-.empty-posts p {
 
-    margin: 0 auto 20px;
+        .empty-icon {
 
-    max-width: 450px;
+            font-size: 50px;
 
-    color: #6b7280;
+            color: #c8102e;
 
-    font-size: 14px;
+            margin-bottom: 15px;
 
-    line-height: 1.6;
+        }
 
-}
 
+        .empty-posts h2 {
 
-.back-home {
+            margin: 0 0 8px;
 
-    display: inline-block;
+            font-size: 21px;
 
-    padding: 10px 16px;
+        }
 
-    background: #172554;
 
-    color: #ffffff;
+        .empty-posts p {
 
-    border-radius: 7px;
+            margin: 0 auto 20px;
 
-    text-decoration: none;
+            max-width: 450px;
 
-    font-size: 13px;
+            color: #6b7280;
 
-    font-weight: 700;
+            font-size: 14px;
 
-}
+            line-height: 1.6;
 
+        }
 
-/* =========================================================
-   MOBILE
-========================================================= */
 
-@media (max-width: 750px) {
+        .back-home {
 
-    .page-header {
+            display: inline-block;
 
-        align-items: flex-start;
+            padding: 10px 16px;
 
-        flex-direction: column;
+            background: #172554;
 
-    }
+            color: #ffffff;
 
+            border-radius: 7px;
 
-    .post-card {
+            text-decoration: none;
 
-        flex-direction: column;
+            font-size: 13px;
 
-    }
+            font-weight: 700;
 
+        }
 
-    .post-image {
 
-        width: 100%;
+        /* =========================================================
+           MOBILE
+        ========================================================= */
 
-        min-width: 100%;
+        @media (max-width: 750px) {
 
-        height: 210px;
+            .page-header {
 
-    }
+                align-items: flex-start;
 
+                flex-direction: column;
 
-    .post-content {
+            }
 
-        padding: 18px;
 
-    }
+            .post-card {
 
+                flex-direction: column;
 
-    .post-information {
+            }
 
-        grid-template-columns: 1fr;
 
-    }
+            .post-image {
 
+                width: 100%;
 
-    .post-footer {
+                min-width: 100%;
 
-        align-items: flex-start;
+                height: 210px;
 
-        flex-direction: column;
+            }
 
-    }
 
+            .post-content {
 
-    .view-post {
+                padding: 18px;
 
-        width: 100%;
+            }
 
-        justify-content: center;
 
-    }
+            .post-information {
 
-}
+                grid-template-columns: 1fr;
 
+            }
 
-/* =========================================================
-   SMALL MOBILE
-========================================================= */
 
-@media (max-width: 480px) {
+            .post-footer {
 
-    .posts-page {
+                align-items: flex-start;
 
-        width: 100%;
+                flex-direction: column;
 
-    }
+            }
 
 
-    .page-title {
+            .view-post {
 
-        font-size: 25px;
+                width: 100%;
 
-    }
+                justify-content: center;
 
+            }
 
-    .page-subtitle {
+        }
 
-        font-size: 13px;
 
-    }
+        /* =========================================================
+           SMALL MOBILE
+        ========================================================= */
 
+        @media (max-width: 480px) {
 
-    .post-title {
+            .posts-page {
 
-        font-size: 18px;
+                width: 100%;
 
-    }
+            }
 
 
-    .post-excerpt {
+            .page-title {
 
-        font-size: 13px;
+                font-size: 25px;
 
-    }
+            }
 
 
-    .post-tags {
+            .page-subtitle {
 
-        gap: 5px;
+                font-size: 13px;
 
-    }
+            }
 
 
-    .post-category,
-    .post-status {
+            .post-title {
 
-        font-size: 9px;
+                font-size: 18px;
 
-        padding: 5px 8px;
+            }
 
-    }
 
-}
+            .post-excerpt {
 
-</style>
+                font-size: 13px;
+
+            }
+
+
+            .post-tags {
+
+                gap: 5px;
+
+            }
+
+
+            .post-category,
+            .post-status {
+
+                font-size: 9px;
+
+                padding: 5px 8px;
+
+            }
+
+        }
+    </style>
 
 @endsection

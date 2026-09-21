@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Post;
+use App\Models\PostLike;
 use App\Models\User;
 use App\Notifications\NewContentNotification;
 use Illuminate\Http\Request;
@@ -282,5 +283,42 @@ public function destroy($id)
     return redirect()
         ->route('manage.post')
         ->with('success', 'Post deleted successfully.');
+}
+
+public function like(Post $post)
+{
+    $user = auth()->user();
+
+    $existingLike = PostLike::where('user_id', $user->id)
+        ->where('post_id', $post->id)
+        ->first();
+
+    if ($existingLike) {
+
+        // Unlike
+        $existingLike->delete();
+
+        $post->decrement('likes');
+
+        $liked = false;
+
+    } else {
+
+        // Like
+        PostLike::create([
+            'user_id' => $user->id,
+            'post_id' => $post->id,
+        ]);
+
+        $post->increment('likes');
+
+        $liked = true;
+    }
+
+    return response()->json([
+        'success' => true,
+        'liked' => $liked,
+        'likes' => $post->fresh()->likes,
+    ]);
 }
 }

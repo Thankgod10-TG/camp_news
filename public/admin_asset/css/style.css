@@ -1,0 +1,399 @@
+/* =========================================
+   ANNOUNCEMENT MANAGEMENT TABLE
+   ========================================= */
+
+.announcement-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    -webkit-overflow-scrolling: touch;
+    box-sizing: border-box;
+    position: relative;
+}
+
+/* Table */
+.announcement-table-wrapper table {
+    width: 100%;
+    min-width: 950px;
+    margin: 0;
+    border-collapse: collapse;
+}
+
+/* Cells */
+.announcement-table-wrapper th,
+.announcement-table-wrapper td {
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+/* Announcement information */
+.announcement-table-wrapper th:first-child,
+.announcement-table-wrapper td:first-child {
+    min-width: 350px;
+    max-width: 450px;
+}
+
+/* Category */
+.announcement-table-wrapper th:nth-child(2),
+.announcement-table-wrapper td:nth-child(2) {
+    min-width: 120px;
+}
+
+/* Status */
+.announcement-table-wrapper th:nth-child(3),
+.announcement-table-wrapper td:nth-child(3) {
+    min-width: 130px;
+}
+
+/* Created */
+.announcement-table-wrapper th:nth-child(4),
+.announcement-table-wrapper td:nth-child(4) {
+    min-width: 150px;
+}
+
+/* Published */
+.announcement-table-wrapper th:nth-child(5),
+.announcement-table-wrapper td:nth-child(5) {
+    min-width: 130px;
+}
+
+/* Actions */
+.announcement-table-wrapper th:nth-child(6),
+.announcement-table-wrapper td:nth-child(6) {
+    min-width: 150px;
+}
+
+
+/* =========================================
+   ANNOUNCEMENT DESCRIPTION
+   ========================================= */
+
+.announcement-description {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    margin: 0;
+    padding: 0;
+}
+
+
+/* =========================================
+   MOBILE / TABLET
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    .announcement-table-wrapper {
+        width: 100%;
+        max-width: 100%;
+
+        /* Horizontal scroll belongs ONLY to table */
+        overflow-x: auto !important;
+        overflow-y: visible !important;
+
+        touch-action: pan-x pan-y;
+    }
+
+    .announcement-table-wrapper table {
+        min-width: 900px;
+        width: 900px;
+    }
+
+    .announcement-table-wrapper th,
+    .announcement-table-wrapper td {
+        padding: 10px 12px !important;
+    }
+
+    .announcement-description {
+        max-width: 280px;
+    }
+}
+
+
+/* =========================================
+   SMALL MOBILE
+   ========================================= */
+
+@media (max-width: 480px) {
+
+    .announcement-table-wrapper {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 0 !important;
+
+        overflow-x: auto !important;
+        overflow-y: visible !important;
+    }
+
+    .announcement-table-wrapper table {
+        min-width: 900px;
+        width: 900px;
+    }
+
+    .announcement-description {
+        max-width: 230px;
+    }
+}
+
+/* =========================================
+   EVENT MANAGEMENT TABLE
+   ========================================= */
+
+.event-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    -webkit-overflow-scrolling: touch;
+    box-sizing: border-box;
+    position: relative;
+}
+
+/* Keep the table wide enough for all columns */
+.event-table-wrapper table {
+    width: 100%;
+    min-width: 950px;
+    margin: 0;
+    border-collapse: collapse;
+}
+
+/* Table cells */
+.event-table-wrapper th,
+.event-table-wrapper td {
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+/* =========================================
+   EVENT INFORMATION
+   ========================================= */
+
+.event-table-wrapper th:first-child,
+.event-table-wrapper td:first-child {
+    min-width: 350px;
+    max-width: 450px;
+}
+
+/* Event title */
+.event-table-wrapper td:first-child h6 {
+    max-width: 300px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Event description */
+.event-description {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    margin: 0;
+}
+
+
+/* =========================================
+   CATEGORY
+   ========================================= */
+
+.event-table-wrapper th:nth-child(2),
+.event-table-wrapper td:nth-child(2) {
+    min-width: 120px;
+}
+
+
+/* =========================================
+   STATUS
+   ========================================= */
+
+.event-table-wrapper th:nth-child(3),
+.event-table-wrapper td:nth-child(3) {
+    min-width: 130px;
+}
+
+
+/* =========================================
+   CREATED DATE
+   ========================================= */
+
+.event-table-wrapper th:nth-child(4),
+.event-table-wrapper td:nth-child(4) {
+    min-width: 160px;
+}
+
+
+/* =========================================
+   PUBLISHED
+   ========================================= */
+
+.event-table-wrapper th:nth-child(5),
+.event-table-wrapper td:nth-child(5) {
+    min-width: 140px;
+}
+
+
+/* =========================================
+   ACTIONS
+   ========================================= */
+
+.event-table-wrapper th:nth-child(6),
+.event-table-wrapper td:nth-child(6) {
+    min-width: 160px;
+}
+
+
+/* =========================================
+   EVENT IMAGE
+   ========================================= */
+
+.event-table-wrapper .avatar {
+    width: 45px !important;
+    height: 45px !important;
+    min-width: 45px;
+    object-fit: cover;
+}
+
+
+/* =========================================
+   ACTION ICONS
+   ========================================= */
+
+.event-table-wrapper td:last-child {
+    white-space: nowrap;
+}
+
+.event-table-wrapper td:last-child a,
+.event-table-wrapper td:last-child button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+.event-table-wrapper td:last-child i {
+    font-size: 19px;
+}
+
+
+/* =========================================
+   STATUS DROPDOWN
+   ========================================= */
+
+.event-table-wrapper .dropdown {
+    display: inline-block;
+}
+
+.event-table-wrapper .dropdown-menu {
+    z-index: 1055;
+}
+
+.event-table-wrapper .dropdown-menu .dropdown-item {
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (max-width: 992px) {
+
+    .event-table-wrapper {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto !important;
+        overflow-y: visible !important;
+        touch-action: pan-x pan-y;
+    }
+
+    .event-table-wrapper table {
+        min-width: 950px;
+        width: 950px;
+    }
+
+    .event-description {
+        max-width: 280px;
+    }
+}
+
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    .event-table-wrapper {
+        width: 100%;
+        margin: 0;
+        padding: 0 !important;
+
+        overflow-x: auto !important;
+        overflow-y: visible !important;
+
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .event-table-wrapper table {
+        min-width: 900px;
+        width: 900px;
+    }
+
+    .event-table-wrapper th,
+    .event-table-wrapper td {
+        padding: 10px 12px !important;
+    }
+
+    .event-description {
+        max-width: 240px;
+    }
+
+    .event-table-wrapper .avatar {
+        width: 42px !important;
+        height: 42px !important;
+        min-width: 42px;
+    }
+}
+
+
+/* =========================================
+   SMALL MOBILE
+   ========================================= */
+
+@media (max-width: 480px) {
+
+    .event-table-wrapper {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 0 !important;
+
+        overflow-x: auto !important;
+        overflow-y: visible !important;
+    }
+
+    .event-table-wrapper table {
+        min-width: 900px;
+        width: 900px;
+    }
+
+    .event-description {
+        max-width: 210px;
+    }
+
+    .event-table-wrapper td:first-child h6 {
+        max-width: 200px;
+    }
+}

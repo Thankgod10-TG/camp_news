@@ -25,7 +25,7 @@
                         </div>
                     </div>
                     <div class="card-body px-0 pb-2">
-                        <div class="table-responsive overflow-visible p-0">
+                        <div class="table-responsive event-table-wrapper p-0">
                             <table class="table align-items-center mb-0">
                                 <thead>
                                     <tr>
@@ -66,8 +66,9 @@
                                                     </div>
                                                     <div class="d-flex flex-column justify-content-center">
                                                         <h6 class="mb-0 text-sm">{{ $event->title }}</h6>
-                                                        <p class="text-xs text-secondary mb-0">
-                                                            {{ Str::limit(strip_tags($event->description), 100) }}</p>
+<p class="text-xs text-secondary mb-0 event-description">
+    {{ Str::limit(strip_tags($event->description), 70, '...') }}
+</p>
                                                     </div>
                                                 </div>
                                             </td>

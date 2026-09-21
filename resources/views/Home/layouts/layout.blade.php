@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', 'UniCampus — Student Information Portal')</title>
+    <title>@yield('title', 'Campus News — Student Information Portal')</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -55,12 +55,13 @@
         <div class="nav-logo">
             <div class="nav-logo-icon">U</div>
             <div>
-                <div class="nav-logo-name">UniCampus</div>
+                <div class="nav-logo-name">Campus News</div>
                 <div class="nav-logo-sub">Student Information Portal</div>
             </div>
         </div>
 
-        <div class="nav-links">
+
+        <div class="nav-links" id="mobileNavLinks">
             <a href="{{ route('user.dashboard') }}"
                 class="{{ request()->routeIs('user.dashboard') ? 'active' : '' }}">Home</a>
             <a href="{{ route('announcement.show') }}">Announcements</a>
@@ -126,12 +127,12 @@
                             @forelse(auth()->user()->notifications->take(10) as $index => $notification)
 
                                 <a href="{{ $notification->data['url'] ?? '#' }}" class="
-                                                            notification-item
-                                                            {{ is_null($notification->read_at) ? 'unread' : '' }}
-                                                            @if($index >= 5)
-                                                                notification-extra hidden-notification
-                                                            @endif
-                                                        ">
+                                                                                            notification-item
+                                                                                            {{ is_null($notification->read_at) ? 'unread' : '' }}
+                                                                                            @if($index >= 5)
+                                                                                                notification-extra hidden-notification
+                                                                                            @endif
+                                                                                        ">
 
                                     {{-- ICON --}}
                                     <div class="notification-item-icon">
@@ -224,7 +225,7 @@
                                 <div class="dd-email">{{ Auth::user()->email }}</div>
                             </div>
 
-                            <a class="dd-row" href="">
+                            <a class="dd-row" href="{{ route('user.profile') }}">
                                 <i class="ti ti-user"></i> My Profile
                             </a>
 
@@ -232,17 +233,17 @@
                                 <i class="ti ti-list-details"></i> Posts
                             </a>
 
-                            <a class="dd-row" href="">
-                                <i class="ti ti-edit"></i> Submit a Post
-                            </a>
+                            <!-- <a class="dd-row" href="">
+                                                <i class="ti ti-edit"></i> Submit a Post
+                                            </a>
 
-                            <a class="dd-row" href="">
-                                <i class="ti ti-bookmark"></i> Saved Items
-                            </a>
+                                            <a class="dd-row" href="">
+                                                <i class="ti ti-bookmark"></i> Saved Items
+                                            </a>
 
-                            <a class="dd-row" href="">
-                                <i class="ti ti-settings"></i> Settings
-                            </a>
+                                            <a class="dd-row" href="">
+                                                <i class="ti ti-settings"></i> Settings
+                                            </a> -->
 
                             <div class="dd-div"></div>
 
@@ -258,6 +259,27 @@
                 @endauth
 
             </div>
+            <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open navigation menu"
+                aria-expanded="false" style="
+        
+        width:40px;
+        height:40px;
+        border:1px solid rgba(255,255,255,0.25);
+        border-radius:8px;
+        background:rgba(255,255,255,0.10);
+        color:#ffffff;
+        align-items:center;
+        justify-content:center;
+        cursor:pointer;
+        font-size:21px;
+        padding:0;
+        flex-shrink:0;
+        position:relative;
+        z-index:10001;
+    ">
+                <i class="ti ti-menu-2"></i>
+            </button>
+
         </div>
     </nav>
 
@@ -672,8 +694,122 @@
         </script>
     @endif
 
-    <script src="{{ asset('home_asset/js/main.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const menuBtn = document.getElementById('mobileMenuBtn');
+            const mobileNav = document.getElementById('mobileNavLinks');
+
+            if (!menuBtn || !mobileNav) {
+                console.error('Mobile menu elements not found.');
+                return;
+            }
+
+            menuBtn.addEventListener('click', function (event) {
+
+                event.preventDefault();
+                event.stopPropagation();
+
+                mobileNav.classList.toggle('mobile-open');
+
+                const isOpen = mobileNav.classList.contains('mobile-open');
+
+                menuBtn.setAttribute(
+                    'aria-expanded',
+                    isOpen ? 'true' : 'false'
+                );
+
+                if (isOpen) {
+                    menuBtn.innerHTML = '<i class="ti ti-x"></i>';
+                } else {
+                    menuBtn.innerHTML = '<i class="ti ti-menu-2"></i>';
+                }
+            });
+
+
+            /* Close when clicking a link */
+            mobileNav.querySelectorAll('a').forEach(function (link) {
+
+                link.addEventListener('click', function () {
+
+                    mobileNav.classList.remove('mobile-open');
+
+                    menuBtn.setAttribute('aria-expanded', 'false');
+
+                    menuBtn.innerHTML =
+                        '<i class="ti ti-menu-2"></i>';
+                });
+
+            });
+
+
+            /* Close when clicking outside */
+            document.addEventListener('click', function (event) {
+
+                if (
+                    !mobileNav.contains(event.target) &&
+                    !menuBtn.contains(event.target)
+                ) {
+
+                    mobileNav.classList.remove('mobile-open');
+
+                    menuBtn.setAttribute('aria-expanded', 'false');
+
+                    menuBtn.innerHTML =
+                        '<i class="ti ti-menu-2"></i>';
+                }
+
+            });
+
+        });
+
+        function toggleDD() {
+
+            const profileDD = document.getElementById('profileDD');
+            const profileAv = document.getElementById('profileAv');
+
+            if (!profileDD || !profileAv) {
+                return;
+            }
+
+            const isOpen = profileDD.classList.contains('show');
+
+            if (isOpen) {
+
+                profileDD.classList.remove('show');
+                profileAv.classList.remove('open');
+
+            } else {
+
+                profileDD.classList.add('show');
+                profileAv.classList.add('open');
+
+            }
+        }
+
+
+        document.addEventListener('click', function (event) {
+
+            const profileWrap = document.getElementById('profileWrap');
+            const profileDD = document.getElementById('profileDD');
+            const profileAv = document.getElementById('profileAv');
+
+            if (!profileWrap || !profileDD || !profileAv) {
+                return;
+            }
+
+            // If click is outside the profile area, close dropdown
+            if (!profileWrap.contains(event.target)) {
+
+                profileDD.classList.remove('show');
+                profileAv.classList.remove('open');
+
+            }
+
+        });
+    </script>
     <script src="{{ asset('home_asset/js/notification.js') }}"></script>
+
 
     {{-- Page-specific scripts --}}
     @stack('scripts')

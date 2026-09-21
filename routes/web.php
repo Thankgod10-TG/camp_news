@@ -135,46 +135,70 @@ Route::middleware(['auth', 'verified', "rolemanager:admin"])->group(function () 
 });
 
 //User Routes
+// User Routes
 
-Route::middleware(['auth', 'verified', "rolemanager:user"])->group(function () {
+Route::middleware(['auth', 'verified', 'rolemanager:user'])->group(function () {
+
     Route::prefix('user')->group(function () {
+
+        // Home / Display Routes
         Route::controller(HomeController::class)->group(function () {
-            Route::get('/dashboard', 'index')->name('user.dashboard');
-            Route::get('/announcement', 'announcements')->name('announcement.show');
-            Route::get('/announcement/{slug}', 'announcement')->name('announcement_details.show');
-            Route::get('/event', 'events')->name('event.show');
-            Route::get('/event/{slug}', 'event_details')->name('event_details.show');
-            Route::get('/post', 'posts')->name('post.index');
-            Route::get('/post_details/{slug}', 'post_detials')->name('post_details.show');
-            Route::get('/post/{slug}', 'post')->name('post.show');
+
+            Route::get('/dashboard', 'index')
+                ->name('user.dashboard');
+
+            Route::get('/profile', 'profile')
+                ->name('user.profile');
+
+            Route::get('/announcement', 'announcements')
+                ->name('announcement.show');
+
+            Route::get('/announcement/{slug}', 'announcement')
+                ->name('announcement_details.show');
+
+            Route::get('/event', 'events')
+                ->name('event.show');
+
+            Route::get('/event/{slug}', 'event_details')
+                ->name('event_details.show');
+
+            Route::get('/post', 'posts')
+                ->name('post.index');
+
+            // FIXED: post_details
+            Route::get('/post_details/{slug}', 'post_details')
+                ->name('post_details.show');
+
+            Route::get('/post/{slug}', 'post')
+                ->name('post.show');
         });
 
-        Route::middleware(['auth', 'verified', 'rolemanager:user'])->group(function () {
 
-            Route::prefix('user')->group(function () {
+        // User Post Management Routes
+        Route::controller(MasterPostController::class)->group(function () {
 
-                Route::controller(MasterPostController::class)->group(function () {
+            Route::post('/store/post', 'store')
+                ->name('store.post');
 
-                    Route::post('/store/post', 'store')
-                        ->name('store.post');
+            Route::get('/manage/post', 'manage_post')
+                ->name('manage.post');
 
-                    Route::get('/manage/post', 'manage_post')
-                        ->name('manage.post');
+            Route::get('/post/{id}/edit', 'edit')
+                ->name('user.post.edit');
 
-                    Route::get('/post/{id}/edit', 'edit')
-                        ->name('user.post.edit');
+            Route::put('/post/{id}', 'update')
+                ->name('user.post.update');
 
-                    Route::put('/post/{id}', 'update')
-                        ->name('user.post.update');
+            Route::delete('/post/{id}', 'destroy')
+                ->name('user.post.destroy');
 
-                    Route::delete('/post/{id}', 'destroy')
-                        ->name('user.post.destroy');
-                });
-
-            });
-
+            // Like / Unlike
+            Route::post('/post/{post}/like', 'like')
+                ->name('post.like');
         });
+
     });
+
 });
 
 //Student Routes

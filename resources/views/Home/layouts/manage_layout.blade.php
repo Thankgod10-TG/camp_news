@@ -222,15 +222,15 @@
                                 <div class="dd-email">{{ Auth::user()->email }}</div>
                             </div>
 
-                            <a class="dd-row" href="">
+                            <!-- <a class="dd-row" href="">
                                 <i class="ti ti-user"></i> My Profile
-                            </a>
+                            </a> -->
 
                             <a class="dd-row" href="{{ route('manage.post') }}">
                                 <i class="ti ti-list-details"></i> Posts
                             </a>
 
-                            <a class="dd-row" href="">
+                            <!-- <a class="dd-row" href="">
                                 <i class="ti ti-edit"></i> Submit a Post
                             </a>
 
@@ -240,7 +240,7 @@
 
                             <a class="dd-row" href="">
                                 <i class="ti ti-settings"></i> Settings
-                            </a>
+                            </a> -->
 
                             <div class="dd-div"></div>
 
@@ -576,6 +576,52 @@
             showToast(@json(session('info')), 'info');
         </script>
     @endif
+    <script>
+        function toggleDD() {
+
+    const profileDD = document.getElementById('profileDD');
+    const profileAv = document.getElementById('profileAv');
+
+    if (!profileDD || !profileAv) {
+        return;
+    }
+
+    const isOpen = profileDD.classList.contains('show');
+
+    if (isOpen) {
+
+        profileDD.classList.remove('show');
+        profileAv.classList.remove('open');
+
+    } else {
+
+        profileDD.classList.add('show');
+        profileAv.classList.add('open');
+
+    }
+}
+
+
+document.addEventListener('click', function(event) {
+
+    const profileWrap = document.getElementById('profileWrap');
+    const profileDD = document.getElementById('profileDD');
+    const profileAv = document.getElementById('profileAv');
+
+    if (!profileWrap || !profileDD || !profileAv) {
+        return;
+    }
+
+    // If click is outside the profile area, close dropdown
+    if (!profileWrap.contains(event.target)) {
+
+        profileDD.classList.remove('show');
+        profileAv.classList.remove('open');
+
+    }
+
+});
+    </script>
 
     <script src="{{ asset('home_asset/js/main.js') }}"></script>
     <script src="{{ asset('home_asset/js/notification.js') }}"></script>

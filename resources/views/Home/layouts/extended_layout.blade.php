@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>UniCampus — Student Information Portal</title>
+    <title>Campus News — Student Information Portal</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="{{ asset('home_asset/css/extended_style.css') }}">
     <link rel="stylesheet" href="{{ asset('home_asset/css/announcement.css') }}">
     <link rel="stylesheet" href="{{ asset('home_asset/css/notification.css') }}">
+    <link rel="stylesheet" href="{{ asset('home_asset/css/profile.css') }}">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 
@@ -61,31 +62,31 @@
         <div class="nav-logo">
             <div class="nav-logo-icon">U</div>
             <div>
-                <div class="nav-logo-name">UniCampus</div>
+                <div class="nav-logo-name">Campus News</div>
                 <div class="nav-logo-sub">Student Information Portal</div>
             </div>
         </div>
-        <div class="nav-links">
+
+
+        <div class="nav-links" id="mobileNavLinks">
             <a href="{{ route('user.dashboard') }}"
                 class="{{ request()->routeIs('user.dashboard') ? 'active' : '' }}">Home</a>
-            <a href="{{ route('announcement.show') }}"
-                class="{{ request()->routeIs('announcement.show') ? 'active' : '' }}">Announcements</a>
+            <a href="{{ route('announcement.show') }}">Announcements</a>
             <a href="{{ route('event.show') }}">Events</a>
             <a href="{{ route('post.index') }}">Posts</a>
         </div>
+
         <div class="nav-right">
             <div class="nav-search">
                 <i class="ti ti-search" aria-hidden="true"></i>
                 <input type="text" placeholder="Search campus info..." id="searchInput" />
             </div>
+
             @auth
 
                 <div class="notification-wrapper">
 
-                    {{-- ========================================================= --}}
                     {{-- NOTIFICATION BUTTON --}}
-                    {{-- ========================================================= --}}
-
                     <button type="button" class="notif-btn" id="notificationBtn" title="Notifications"
                         aria-label="Notifications">
 
@@ -93,28 +94,19 @@
 
                         {{-- Unread dot --}}
                         @if(auth()->user()->unreadNotifications->count() > 0)
-
                             <span class="notif-dot" id="notificationDot"></span>
-
                         @endif
 
                     </button>
 
 
-                    {{-- ========================================================= --}}
                     {{-- NOTIFICATION DROPDOWN --}}
-                    {{-- ========================================================= --}}
-
                     <div class="notification-dropdown" id="notificationDropdown">
 
-                        {{-- ===================================================== --}}
                         {{-- HEADER --}}
-                        {{-- ===================================================== --}}
-
                         <div class="notification-dropdown-header">
 
                             <div>
-
                                 <div class="notification-heading">
                                     Notifications
                                 </div>
@@ -123,60 +115,43 @@
                                     {{ auth()->user()->unreadNotifications->count() }}
                                     unread
                                 </div>
-
                             </div>
-
 
                             {{-- MARK ALL READ --}}
                             @if(auth()->user()->unreadNotifications->count() > 0)
-
                                 <button type="button" class="mark-all-read" id="markAllRead"
                                     data-url="{{ route('notifications.markAllRead') }}">
                                     Mark all read
                                 </button>
-
                             @endif
 
                         </div>
 
 
-                        {{-- ===================================================== --}}
                         {{-- NOTIFICATION LIST --}}
-                        {{-- ===================================================== --}}
-
                         <div class="notification-list" id="notificationList">
 
                             @forelse(auth()->user()->notifications->take(10) as $index => $notification)
 
                                 <a href="{{ $notification->data['url'] ?? '#' }}" class="
-                                            notification-item
-
-                                            {{ is_null($notification->read_at) ? 'unread' : '' }}
-
-                                            @if($index >= 5)
-                                                notification-extra hidden-notification
-                                            @endif
-                                        ">
+                                                                                            notification-item
+                                                                                            {{ is_null($notification->read_at) ? 'unread' : '' }}
+                                                                                            @if($index >= 5)
+                                                                                                notification-extra hidden-notification
+                                                                                            @endif
+                                                                                        ">
 
                                     {{-- ICON --}}
                                     <div class="notification-item-icon">
 
                                         @if(($notification->data['type'] ?? '') === 'post')
-
                                             <i class="ti ti-file-text"></i>
-
                                         @elseif(($notification->data['type'] ?? '') === 'announcement')
-
                                             <i class="ti ti-speakerphone"></i>
-
                                         @elseif(($notification->data['type'] ?? '') === 'event')
-
                                             <i class="ti ti-calendar-event"></i>
-
                                         @else
-
                                             <i class="ti ti-bell"></i>
-
                                         @endif
 
                                     </div>
@@ -186,23 +161,15 @@
                                     <div class="notification-item-content">
 
                                         <div class="notification-item-title">
-
                                             {{ $notification->data['title'] ?? 'New notification' }}
-
                                         </div>
-
 
                                         <div class="notification-item-message">
-
                                             {{ $notification->data['message'] ?? '' }}
-
                                         </div>
 
-
                                         <div class="notification-item-time">
-
                                             {{ $notification->created_at->diffForHumans() }}
-
                                         </div>
 
                                     </div>
@@ -210,9 +177,7 @@
 
                                     {{-- UNREAD INDICATOR --}}
                                     @if(is_null($notification->read_at))
-
                                         <span class="notification-item-unread"></span>
-
                                     @endif
 
                                 </a>
@@ -220,17 +185,9 @@
                             @empty
 
                                 <div class="notification-empty">
-
                                     <i class="ti ti-bell-off"></i>
-
-                                    <div>
-                                        No notifications
-                                    </div>
-
-                                    <span>
-                                        You're all caught up.
-                                    </span>
-
+                                    <div>No notifications</div>
+                                    <span>You're all caught up.</span>
                                 </div>
 
                             @endforelse
@@ -238,28 +195,21 @@
                         </div>
 
 
-                        {{-- ===================================================== --}}
                         {{-- VIEW ALL --}}
-                        {{-- ===================================================== --}}
-
                         @if(auth()->user()->notifications->count() > 5)
-
                             <div class="notification-footer">
-
                                 <button type="button" id="viewAllNotifications">
                                     View all notifications
                                 </button>
-
                             </div>
-
                         @endif
 
                     </div>
 
                 </div>
 
-
             @endauth
+
             <div class="profile-section">
 
                 @guest
@@ -282,26 +232,25 @@
                                 <div class="dd-email">{{ Auth::user()->email }}</div>
                             </div>
 
-                            <a class="dd-row" href="">
+                            <a class="dd-row" href="{{ route('user.profile') }}">
                                 <i class="ti ti-user"></i> My Profile
                             </a>
 
                             <a class="dd-row" href="{{ route('manage.post') }}">
-                                <i class="ti ti-list-details "></i> Posts
+                                <i class="ti ti-list-details"></i> Posts
                             </a>
 
-                            <a class="dd-row" href="">
-                                <i class="ti ti-edit"></i> Submit a Post
-                            </a>
+                            <!-- <a class="dd-row" href="">
+                                                <i class="ti ti-edit"></i> Submit a Post
+                                            </a>
 
-                            <a class="dd-row" href="">
-                                <i class="ti ti-bookmark"></i> Saved Items
-                            </a>
+                                            <a class="dd-row" href="">
+                                                <i class="ti ti-bookmark"></i> Saved Items
+                                            </a>
 
-
-                            <a class="dd-row" href="">
-                                <i class="ti ti-settings"></i> Settings
-                            </a>
+                                            <a class="dd-row" href="">
+                                                <i class="ti ti-settings"></i> Settings
+                                            </a> -->
 
                             <div class="dd-div"></div>
 
@@ -317,8 +266,30 @@
                 @endauth
 
             </div>
+            <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open navigation menu"
+                aria-expanded="false" style="
+        
+        width:40px;
+        height:40px;
+        border:1px solid rgba(255,255,255,0.25);
+        border-radius:8px;
+        background:rgba(255,255,255,0.10);
+        color:#ffffff;
+        align-items:center;
+        justify-content:center;
+        cursor:pointer;
+        font-size:21px;
+        padding:0;
+        flex-shrink:0;
+        position:relative;
+        z-index:10001;
+    ">
+                <i class="ti ti-menu-2"></i>
+            </button>
+
         </div>
     </nav>
+
 
     <!-- PAGE HERO -->
     <div class="page-hero">
@@ -417,82 +388,79 @@
         </script>
     @endif
 
-    <script src="{{ asset('home_asset/js/main.js') }}"></script>
+    <script src="{{ asset('home_asset/js/post.js') }}"></script>
     <script src="{{ asset('home_asset/js/notification.js') }}"></script>
 
 
 
     <script>
-        const moreAnn = [{
-            title: 'Water supply interruption — Main campus hostels',
-            date: 'May 28, 2026',
-            tag: 'Critical',
-            tagCls: 'color:#791F1F;background:#FCEBEB;border-color:#F7C1C1;'
-        },
-        {
-            title: 'Scheduled power outage — Engineering faculty today',
-            date: 'May 28, 2026',
-            tag: 'Warning',
-            tagCls: 'color:#633806;background:#FAEEDA;border-color:#FAC775;'
-        },
-        {
-            title: 'Security advisory: increased vigilance near back gate',
-            date: 'May 27, 2026',
-            tag: 'Advisory',
-            tagCls: 'color:#0C447C;background:#E6F1FB;border-color:#B5D4F4;'
-        },
-        {
-            title: 'New subsidised cafeteria opens at Social Sciences',
-            date: 'May 25, 2026',
-            tag: 'Info',
-            tagCls: 'color:#3B6D11;background:#EAF3DE;border-color:#C0DD97;'
-        },
-        ];
+                document.addEventListener('DOMContentLoaded', function () {
 
-        document.getElementById('moreAnn').innerHTML = moreAnn.map(a => `
-      <div class="more-item" onclick="showToast('Opening: ${a.title}')">
-        <div style="min-width:0;flex:1;">
-          <div class="more-item-title">${a.title}</div>
-          <div class="more-item-date">${a.date}</div>
-        </div>
-        <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;margin-left:12px;">
-          <span style="font-size:11px;padding:2px 8px;border-radius:20px;font-weight:700;border:1px solid;${a.tagCls}">${a.tag}</span>
-          <i class="ti ti-arrow-right" aria-hidden="true" style="font-size:16px;color:#ccc;"></i>
-        </div>
-      </div>
-    `).join('');
+            const menuBtn = document.getElementById('mobileMenuBtn');
+            const mobileNav = document.getElementById('mobileNavLinks');
 
-        const recent = [{
-            t: 'Postgraduate admission for 2026/2027 now open',
-            d: 'May 24'
-        },
-        {
-            t: 'Library extended hours for examination period',
-            d: 'May 22'
-        },
-        {
-            t: 'Free mental health consultations at health centre',
-            d: 'May 20'
-        },
-        {
-            t: 'NELFUND disbursement — eligible students check portal',
-            d: 'May 18'
-        },
-        {
-            t: 'New hostel allocation portal now live',
-            d: 'May 15'
-        },
-        ];
+            if (!menuBtn || !mobileNav) {
+                console.error('Mobile menu elements not found.');
+                return;
+            }
 
-        document.getElementById('recentNotices').innerHTML = recent.map((r, i) => `
-      <div class="rp" onclick="showToast('Opening: ${r.t}')">
-        <div class="rp-num">0${i + 1}</div>
-        <div>
-          <div class="rp-t">${r.t}</div>
-          <div class="rp-d">${r.d}</div>
-        </div>
-      </div>
-    `).join('');
+            menuBtn.addEventListener('click', function (event) {
+
+                event.preventDefault();
+                event.stopPropagation();
+
+                mobileNav.classList.toggle('mobile-open');
+
+                const isOpen = mobileNav.classList.contains('mobile-open');
+
+                menuBtn.setAttribute(
+                    'aria-expanded',
+                    isOpen ? 'true' : 'false'
+                );
+
+                if (isOpen) {
+                    menuBtn.innerHTML = '<i class="ti ti-x"></i>';
+                } else {
+                    menuBtn.innerHTML = '<i class="ti ti-menu-2"></i>';
+                }
+            });
+
+
+            /* Close when clicking a link */
+            mobileNav.querySelectorAll('a').forEach(function (link) {
+
+                link.addEventListener('click', function () {
+
+                    mobileNav.classList.remove('mobile-open');
+
+                    menuBtn.setAttribute('aria-expanded', 'false');
+
+                    menuBtn.innerHTML =
+                        '<i class="ti ti-menu-2"></i>';
+                });
+
+            });
+
+
+            /* Close when clicking outside */
+            document.addEventListener('click', function (event) {
+
+                if (
+                    !mobileNav.contains(event.target) &&
+                    !menuBtn.contains(event.target)
+                ) {
+
+                    mobileNav.classList.remove('mobile-open');
+
+                    menuBtn.setAttribute('aria-expanded', 'false');
+
+                    menuBtn.innerHTML =
+                        '<i class="ti ti-menu-2"></i>';
+                }
+
+            });
+
+        });
 
         function subscribe() {
             const v = document.getElementById('emailInput').value.trim();
@@ -514,14 +482,50 @@
             toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
         }
 
-        function toggleDD() {
-            const dd = document.getElementById('profileDD');
-            const av = document.getElementById('profileAv');
-            const open = dd.classList.contains('show');
-            dd.classList.toggle('show');
-            av.classList.toggle('open');
-            if (!open) setTimeout(() => document.addEventListener('click', outsideClick), 0);
-        }
+       function toggleDD() {
+
+    const profileDD = document.getElementById('profileDD');
+    const profileAv = document.getElementById('profileAv');
+
+    if (!profileDD || !profileAv) {
+        return;
+    }
+
+    const isOpen = profileDD.classList.contains('show');
+
+    if (isOpen) {
+
+        profileDD.classList.remove('show');
+        profileAv.classList.remove('open');
+
+    } else {
+
+        profileDD.classList.add('show');
+        profileAv.classList.add('open');
+
+    }
+}
+
+
+document.addEventListener('click', function(event) {
+
+    const profileWrap = document.getElementById('profileWrap');
+    const profileDD = document.getElementById('profileDD');
+    const profileAv = document.getElementById('profileAv');
+
+    if (!profileWrap || !profileDD || !profileAv) {
+        return;
+    }
+
+    // If click is outside the profile area, close dropdown
+    if (!profileWrap.contains(event.target)) {
+
+        profileDD.classList.remove('show');
+        profileAv.classList.remove('open');
+
+    }
+
+});
 
         function outsideClick(e) {
             if (!document.getElementById('profileWrap').contains(e.target)) closeDD();
