@@ -428,7 +428,8 @@ public function post_details($slug)
     {
         $user = auth()->user();
         $user->loadCount('posts');
+        $categories = Category::all();
 
-        return view('home.profile.index', compact('user'));
+        return view('home.profile.index', compact('user', 'categories'));
     }
 }

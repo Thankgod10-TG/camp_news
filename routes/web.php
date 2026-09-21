@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AdminMainController;
 use App\Http\Controllers\Admin\AnnouncementController;
+use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\EventController;
 use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\SettingsController;
@@ -60,6 +61,7 @@ Route::middleware(['auth', 'verified', "rolemanager:admin"])->group(function () 
             Route::get('/dashboard', 'index')->name('admin.dashboard');
         });
 
+
         Route::controller(SettingsController::class)->group(function () {
             Route::get('/settings', 'index')->name('admin.settings');
             Route::put('/settings/profile', 'updateProfile')->name('admin.settings.profile.update');
@@ -104,6 +106,23 @@ Route::middleware(['auth', 'verified', "rolemanager:admin"])->group(function () 
         Route::controller(AnnouncementController::class)->group(function () {
             Route::get('/announcement/create', 'index')->name('create.announcement');
             Route::get('/announcement/manage', 'manage_announcement')->name('manage.announcement');
+        });
+
+        Route::controller(CategoryController::class)->group(function () {
+            Route::get('/category', 'index')
+                ->name('admin.category.index');
+
+            Route::post('/category', 'store')
+                ->name('admin.category.store');
+
+            Route::put('/category/{category}', 'update')
+                ->name('admin.category.update');
+
+            Route::patch('/category/{category}/status', 'toggleStatus')
+                ->name('admin.category.status');
+
+            Route::delete('/category/{category}', 'destroy')
+                ->name('admin.category.destroy');
         });
 
         Route::controller(EventController::class)->group(function () {
