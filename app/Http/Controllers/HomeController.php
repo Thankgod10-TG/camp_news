@@ -82,7 +82,7 @@ class HomeController extends Controller
         |--------------------------------------------------------------------------
         */
 
-        $categories = Category::whereIn('type', ['announcement', 'event'])
+        $categories = Category::whereIn('type', ['announcement'])
             ->where('is_active', true)
             ->where('name', '!=', 'Administrative')
             ->orderBy('name')
