@@ -202,7 +202,11 @@ public function manage_post(Request $request)
     |
     */
 
-    $categories = Category::orderBy('name', 'asc')->get();
+      $categories = Category::where('type', 'announcement')
+            ->where('is_active', true)
+            ->where('name', '!=', 'Administrative')
+            ->orderBy('name', 'asc')
+            ->get();
 
 
     /*

@@ -123,13 +123,13 @@ class HomeController extends Controller
         */
 
         $campusPosts = Post::with(['user', 'category'])
-            ->whereIn('status',['pending','published'])
+            ->whereIn('status', ['pending', 'published'])
             ->latest('created_at')
             ->take(5)
             ->get();
 
-            $recentPosts = Post::with(['user', 'category'])
-            ->whereIn('status',['published'])
+        $recentPosts = Post::with(['user', 'category'])
+            ->whereIn('status', ['published'])
             ->latest('created_at')
             ->take(5)
             ->get();
@@ -289,7 +289,7 @@ class HomeController extends Controller
             ->where('is_published', true)
             ->latest('created_at')
             ->paginate(10);
-          $categories = Category::all();
+        $categories = Category::all();
 
         return view('home.announcement.index', compact('announcements', 'categories'));
     }
@@ -310,7 +310,7 @@ class HomeController extends Controller
             ->take(5)
             ->get();
 
-          $categories = Category::all();
+        $categories = Category::all();
 
         return view(
             'home.announcement.announcement',
@@ -361,7 +361,13 @@ class HomeController extends Controller
             ->whereIn('status', ['pending', 'published'])
             ->latest('created_at')
             ->paginate(10);
-        $categories = Category::all();
+
+        $categories = Category::where('type', 'announcement')
+            ->where('is_active', true)
+            ->where('name', '!=', 'Administrative')
+            ->orderBy('name')
+            ->get();
+
 
         return view('home.post.index', compact('posts', 'categories'));
     }
@@ -380,61 +386,66 @@ class HomeController extends Controller
         );
     }
 
-public function post_details($slug)
-{
-    $post = Post::with(['user', 'category'])
-        ->where('slug', $slug)
-        ->whereIn('status', ['pending', 'published'])
-        ->firstOrFail();
+    public function post_details($slug)
+    {
+        $post = Post::with(['user', 'category'])
+            ->where('slug', $slug)
+            ->whereIn('status', ['pending', 'published'])
+            ->firstOrFail();
 
-    $user = auth()->user();
+        $user = auth()->user();
 
-    /*
-    |--------------------------------------------------------------------------
-    | Count unique user view
-    |--------------------------------------------------------------------------
-    */
+        /*
+        |--------------------------------------------------------------------------
+        | Count unique user view
+        |--------------------------------------------------------------------------
+        */
 
-    $alreadyViewed = PostView::where('user_id', $user->id)
-        ->where('post_id', $post->id)
-        ->exists();
+        $alreadyViewed = PostView::where('user_id', $user->id)
+            ->where('post_id', $post->id)
+            ->exists();
 
-    if (!$alreadyViewed) {
-        PostView::create([
-            'user_id' => $user->id,
-            'post_id' => $post->id,
-        ]);
+        if (!$alreadyViewed) {
+            PostView::create([
+                'user_id' => $user->id,
+                'post_id' => $post->id,
+            ]);
 
-        $post->increment('views');
+            $post->increment('views');
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | Recent Posts
+        |--------------------------------------------------------------------------
+        */
+
+        $recentPosts = Post::with(['user', 'category'])
+            ->whereIn('status', ['pending', 'published'])
+            ->where('id', '!=', $post->id)
+            ->latest('created_at')
+            ->take(5)
+            ->get();
+
+        /*
+        |--------------------------------------------------------------------------
+        | Categories
+        |--------------------------------------------------------------------------
+        */
+
+        $categories = Category::where('type', 'announcement')
+            ->where('is_active', true)
+            ->where('name', '!=', 'Administrative')
+            ->orderBy('name')
+            ->get();
+
+
+        return view('home.post.post_details', compact(
+            'post',
+            'recentPosts',
+            'categories'
+        ));
     }
-
-    /*
-    |--------------------------------------------------------------------------
-    | Recent Posts
-    |--------------------------------------------------------------------------
-    */
-
-    $recentPosts = Post::with(['user', 'category'])
-        ->whereIn('status', ['pending', 'published'])
-        ->where('id', '!=', $post->id)
-        ->latest('created_at')
-        ->take(5)
-        ->get();
-
-    /*
-    |--------------------------------------------------------------------------
-    | Categories
-    |--------------------------------------------------------------------------
-    */
-
-    $categories = Category::where('is_active', true)->get();
-
-    return view('home.post.post_details', compact(
-        'post',
-        'recentPosts',
-        'categories'
-    ));
-}
 
     public function profile()
     {
