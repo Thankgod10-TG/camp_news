@@ -305,13 +305,13 @@
 
             </div>
 
-            <!-- ALERT SUBSCRIBE -->
+            <!-- ALERT SUBSCRIBE
             <div class="alert-sub">
                 <div class="as-title"><i class="ti ti-bell" aria-hidden="true"></i> Get instant alerts</div>
                 <div class="as-sub">Be the first to receive urgent campus notices directly in your inbox.</div>
                 <input type="email" class="as-input" placeholder="student@university.edu.ng" id="emailInput" />
                 <button class="as-btn" onclick="subscribe()">Subscribe to alerts</button>
-            </div>
+            </div> -->
 
         </aside>
     </div>

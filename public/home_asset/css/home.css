@@ -555,5 +555,21 @@
                 }
             }
 
+.ticker-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #C8102E;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
 
+.ticker-all:hover {
+    color: #0C2340;
+    text-decoration: none;
+    transform: translateX(2px);
+}
             

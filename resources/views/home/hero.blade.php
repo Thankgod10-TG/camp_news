@@ -1,218 +1,215 @@
 <div class="hero-inner">
 
-{{-- ==========================================
-ANNOUNCEMENT CAROUSEL CSS
-========================================== --}}
+    {{-- ==========================================
+    ANNOUNCEMENT CAROUSEL CSS
+    ========================================== --}}
 
-<style>
+    <style>
+        .campus-announcement-carousel {
+            position: relative;
+            width: 100%;
+            min-width: 0;
+        }
 
-    .campus-announcement-carousel {
-        position: relative;
-        width: 100%;
-        min-width: 0;
-    }
+        .announcement-slider {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+        }
 
-    .announcement-slider {
-        position: relative;
-        width: 100%;
-        overflow: hidden;
-    }
+        .announcement-slides {
+            position: relative;
+            width: 100%;
+            margin: 0 auto;
+        }
 
-    .announcement-slides {
-        position: relative;
-        width: 100%;
-        margin: 0 auto;
-    }
-
-    /*
+        /*
     |--------------------------------------------------------------------------
     | Only ONE announcement is visible
     |--------------------------------------------------------------------------
     */
 
-    .announcement-slide {
-        display: none;
-        width: 100%;
-        animation: announcementFade .45s ease;
-    }
-
-    .announcement-slide.active {
-        display: block;
-    }
-
-    @keyframes announcementFade {
-
-        from {
-            opacity: 0;
-            transform: translateX(15px);
+        .announcement-slide {
+            display: none;
+            width: 100%;
+            animation: announcementFade .45s ease;
         }
 
-        to {
-            opacity: 1;
-            transform: translateX(0);
+        .announcement-slide.active {
+            display: block;
         }
 
-    }
+        @keyframes announcementFade {
+
+            from {
+                opacity: 0;
+                transform: translateX(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+
+        }
 
 
-    /*
+        /*
     |--------------------------------------------------------------------------
     | Carousel controls
     |--------------------------------------------------------------------------
     */
 
-    .announcement-control {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
+        .announcement-control {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
 
-        width: 34px;
-        height: 34px;
+            width: 34px;
+            height: 34px;
 
-        display: none;
-        align-items: center;
-        justify-content: center;
+            display: none;
+            align-items: center;
+            justify-content: center;
 
-        border: none;
-        border-radius: 50%;
+            border: none;
+            border-radius: 50%;
 
-        background: #ffffff;
-        color: #16324F;
+            background: #ffffff;
+            color: #16324F;
 
-        box-shadow: 0 4px 12px rgba(0, 0, 0, .12);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .12);
 
-        cursor: pointer;
+            cursor: pointer;
 
-        z-index: 10;
+            z-index: 10;
 
-        transition:
-            transform .2s ease,
-            box-shadow .2s ease;
-    }
+            transition:
+                transform .2s ease,
+                box-shadow .2s ease;
+        }
 
-    .announcement-control:hover {
-        transform: translateY(-50%) scale(1.08);
-        box-shadow: 0 6px 16px rgba(0, 0, 0, .18);
-    }
+        .announcement-control:hover {
+            transform: translateY(-50%) scale(1.08);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, .18);
+        }
 
-    .announcement-control i {
-        font-size: 18px;
-        line-height: 1;
-    }
+        .announcement-control i {
+            font-size: 18px;
+            line-height: 1;
+        }
 
-    .announcement-prev {
-        left: 4px;
-    }
+        .announcement-prev {
+            left: 4px;
+        }
 
-    .announcement-next {
-        right: 8px;
-    }
+        .announcement-next {
+            right: 8px;
+        }
 
 
-    /*
+        /*
     |--------------------------------------------------------------------------
     | Indicators
     |--------------------------------------------------------------------------
     */
 
-    .announcement-indicators {
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        .announcement-indicators {
+            display: flex;
+            align-items: center;
+            justify-content: center;
 
-        gap: 7px;
+            gap: 7px;
 
-        margin-top: 18px;
-    }
+            margin-top: 18px;
+        }
 
-    .announcement-dot {
-        width: 7px;
-        height: 7px;
+        .announcement-dot {
+            width: 7px;
+            height: 7px;
 
-        padding: 0;
-        border: none;
-        border-radius: 50%;
+            padding: 0;
+            border: none;
+            border-radius: 50%;
 
-        background: rgba(74, 106, 136, .35);
+            background: rgba(74, 106, 136, .35);
 
-        cursor: pointer;
+            cursor: pointer;
 
-        transition:
-            width .2s ease,
-            background .2s ease;
-    }
+            transition:
+                width .2s ease,
+                background .2s ease;
+        }
 
-    .announcement-dot.active {
-        width: 20px;
-        border-radius: 10px;
-        background: #E31837;
-    }
+        .announcement-dot.active {
+            width: 20px;
+            border-radius: 10px;
+            background: #E31837;
+        }
 
 
-    /*
+        /*
     |--------------------------------------------------------------------------
     | Mobile
     |--------------------------------------------------------------------------
     */
 
-    @media (max-width: 768px) {
+        @media (max-width: 768px) {
 
-        .announcement-prev {
-            left: 2px;
+            .announcement-prev {
+                left: 2px;
+            }
+
+            .announcement-next {
+                right: 4px;
+            }
+
+            .announcement-control {
+                width: 30px;
+                height: 30px;
+            }
+
         }
+    </style>
 
-        .announcement-next {
-            right: 4px;
-        }
+    {{-- ==========================================
+    LEFT SIDE: LATEST ADMINISTRATIVE ANNOUNCEMENTS
+    ========================================== --}}
 
-        .announcement-control {
-            width: 30px;
-            height: 30px;
-        }
+    <div class="campus-announcement-carousel">
 
-    }
+        <div class="hero-badge">
+            <i class="ti ti-speakerphone" aria-hidden="true"></i>
+            Latest campus announcements
+        </div>
 
-</style>
+        @if(isset($latestAnnouncements) && $latestAnnouncements->count())
 
-{{-- ==========================================
-LEFT SIDE: LATEST ADMINISTRATIVE ANNOUNCEMENTS
-========================================== --}}
+            @php
+                $announcementCount = min($latestAnnouncements->count(), 3);
+            @endphp
 
-<div class="campus-announcement-carousel">
+            <div class="announcement-slider" id="announcementSlider">
 
-    <div class="hero-badge">
-        <i class="ti ti-speakerphone" aria-hidden="true"></i>
-        Latest campus announcements
-    </div>
+                {{-- SLIDES --}}
+                <div class="announcement-slides">
 
-    @if(isset($latestAnnouncements) && $latestAnnouncements->count())
+                    @foreach($latestAnnouncements->take(3) as $announcement)
 
-        @php
-            $announcementCount = min($latestAnnouncements->count(), 3);
-        @endphp
+                                        <div class="announcement-slide {{ $loop->first ? 'active' : '' }}">
 
-        <div class="announcement-slider"
-             id="announcementSlider">
+                                            <div class="announcement-item">
 
-            {{-- SLIDES --}}
-            <div class="announcement-slides">
-
-                @foreach($latestAnnouncements->take(3) as $announcement)
-
-                    <div class="announcement-slide {{ $loop->first ? 'active' : '' }}">
-
-                        <div class="announcement-item">
-
-                            {{-- TITLE --}}
-                            <div class="hero-title">
-                                {{ $announcement->title }}
-                            </div>
+                                                {{-- TITLE --}}
+                                                <div class="hero-title">
+                                                    {{ $announcement->title }}
+                                                </div>
 
 
-                            {{-- DESCRIPTION --}}
-                            <div class="hero-sub">
+                                                {{-- DESCRIPTION --}}
+                                                <div class="hero-sub">
 
-                                {{ \Illuminate\Support\Str::limit(
+                                                    {{ \Illuminate\Support\Str::limit(
                                     strip_tags(
                                         $announcement->content
                                         ?? $announcement->body
@@ -222,212 +219,195 @@ LEFT SIDE: LATEST ADMINISTRATIVE ANNOUNCEMENTS
                                     220
                                 ) }}
 
-                            </div>
+                                                </div>
 
 
-                            {{-- META --}}
-                            <div class="hero-meta">
+                                                {{-- META --}}
+                                                <div class="hero-meta">
 
-                                @php
-                                    $authorName = optional($announcement->user)->name
-                                        ?? 'Campus Administration';
-                                @endphp
+                                                    @php
+                                                        $authorName = optional($announcement->user)->name
+                                                            ?? 'Campus Administration';
+                                                    @endphp
 
-                                {{-- AUTHOR AVATAR --}}
-                                <div class="hero-av">
-                                    {{ strtoupper(substr($authorName, 0, 2)) }}
-                                </div>
-
-
-                                {{-- AUTHOR / DATE --}}
-                                <div class="hero-meta-txt">
-
-                                    <strong>
-                                        {{ $authorName }}
-                                    </strong>
-
-                                    <span style="color:#4A6A88;">
-                                        ·
-                                    </span>
-
-                                    {{ $announcement->created_at?->format('M d, Y') }}
-
-                                    @if(!empty($announcement->status))
-
-                                        <span style="color:#4A6A88;">
-                                            ·
-                                        </span>
-
-                                        {{ ucfirst($announcement->status) }}
-
-                                    @endif
-
-                                </div>
+                                                    {{-- AUTHOR AVATAR --}}
+                                                    <div class="hero-av">
+                                                        {{ strtoupper(substr($authorName, 0, 2)) }}
+                                                    </div>
 
 
-                                {{-- PRIORITY --}}
-                                @if(!empty($announcement->priority))
+                                                    {{-- AUTHOR / DATE --}}
+                                                    <div class="hero-meta-txt">
 
-                                    @php
-                                        $priority = strtolower($announcement->priority);
-                                    @endphp
+                                                        <strong>
+                                                            {{ $authorName }}
+                                                        </strong>
 
-                                    <span class="htag {{ in_array($priority, ['urgent', 'high', 'important']) ? 'red' : '' }}">
-                                        {{ ucfirst($announcement->priority) }}
-                                    </span>
+                                                        <span style="color:#4A6A88;">
+                                                            ·
+                                                        </span>
 
-                                @endif
+                                                        {{ $announcement->created_at?->format('M d, Y') }}
 
+                                                        @if(!empty($announcement->status))
 
-                                {{-- CATEGORY --}}
-                                @if($announcement->category)
+                                                            <span style="color:#4A6A88;">
+                                                                ·
+                                                            </span>
 
-                                    <span class="htag">
+                                                            {{ ucfirst($announcement->status) }}
 
-                                        @if(!empty($announcement->category->icon))
+                                                        @endif
 
-                                            <i class="ti ti-{{ $announcement->category->icon }} me-1"
-                                               aria-hidden="true">
-                                            </i>
-
-                                        @endif
-
-                                        {{ $announcement->category->name }}
-
-                                    </span>
-
-                                @endif
-
-                            </div>
+                                                    </div>
 
 
-                            {{-- READ FULL ANNOUNCEMENT --}}
-                            <a href=""
-                               class="hero-cta"
-                               style="
-                                   text-decoration:none;
-                                   display:inline-flex;
-                                   align-items:center;
-                                   gap:6px;
-                               ">
+                                                    {{-- PRIORITY --}}
+                                                    @if(!empty($announcement->priority))
 
-                                Read full announcement
+                                                        @php
+                                                            $priority = strtolower($announcement->priority);
+                                                        @endphp
 
-                                <i class="ti ti-arrow-right"
-                                   aria-hidden="true"
-                                   style="font-size:15px;">
-                                </i>
+                                                        <span class="htag {{ in_array($priority, ['urgent', 'high', 'important']) ? 'red' : '' }}">
+                                                            {{ ucfirst($announcement->priority) }}
+                                                        </span>
 
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                @endforeach
-
-            </div>
+                                                    @endif
 
 
-            {{-- CONTROLS --}}
-            @if($announcementCount > 1)
+                                                    {{-- CATEGORY --}}
+                                                    @if($announcement->category)
 
-                <button type="button"
-                        class="announcement-control announcement-prev"
-                        onclick="changeAnnouncement(-1)"
-                        aria-label="Previous announcement">
+                                                        <span class="htag">
 
-                    <i class="ti ti-chevron-left"></i>
+                                                            @if(!empty($announcement->category->icon))
 
-                </button>
+                                                                <i class="ti ti-{{ $announcement->category->icon }} me-1" aria-hidden="true">
+                                                                </i>
 
+                                                            @endif
 
-                <button type="button"
-                        class="announcement-control announcement-next"
-                        onclick="changeAnnouncement(1)"
-                        aria-label="Next announcement">
+                                                            {{ $announcement->category->name }}
 
-                    <i class="ti ti-chevron-right"></i>
+                                                        </span>
 
-                </button>
+                                                    @endif
 
-            @endif
+                                                </div>
 
 
-            {{-- INDICATORS --}}
-            @if($announcementCount > 1)
+                                                {{-- READ FULL ANNOUNCEMENT --}}
+                                                <a href="{{ route('announcement_details.show', $announcement->slug) }}" class="hero-cta" style="
+                               text-decoration:none;
+                               display:inline-flex;
+                               align-items:center;
+                               gap:6px;
+                           ">
+                                                    Read full announcement
+                                                    <i class="ti ti-arrow-right" aria-hidden="true" style="font-size:15px;">
+                                                    </i>
+                                                </a>
 
-                <div class="announcement-indicators">
+                                            </div>
 
-                    @foreach($latestAnnouncements->take(3) as $announcement)
-
-                        <button type="button"
-                                class="announcement-dot {{ $loop->first ? 'active' : '' }}"
-                                onclick="showAnnouncement({{ $loop->index }})"
-                                aria-label="Show announcement {{ $loop->iteration }}">
-                        </button>
+                                        </div>
 
                     @endforeach
 
                 </div>
 
-            @endif
 
-        </div>
+                {{-- CONTROLS --}}
+                @if($announcementCount > 1)
+
+                    <button type="button" class="announcement-control announcement-prev" onclick="changeAnnouncement(-1)"
+                        aria-label="Previous announcement">
+
+                        <i class="ti ti-chevron-left"></i>
+
+                    </button>
 
 
-    @else
+                    <button type="button" class="announcement-control announcement-next" onclick="changeAnnouncement(1)"
+                        aria-label="Next announcement">
 
-        {{-- NO ANNOUNCEMENTS --}}
+                        <i class="ti ti-chevron-right"></i>
 
-        <div class="announcement-item">
+                    </button>
 
-            <div class="hero-title">
-                No announcements yet
+                @endif
+
+
+                {{-- INDICATORS --}}
+                @if($announcementCount > 1)
+
+                    <div class="announcement-indicators">
+
+                        @foreach($latestAnnouncements->take(3) as $announcement)
+
+                            <button type="button" class="announcement-dot {{ $loop->first ? 'active' : '' }}"
+                                onclick="showAnnouncement({{ $loop->index }})"
+                                aria-label="Show announcement {{ $loop->iteration }}">
+                            </button>
+
+                        @endforeach
+
+                    </div>
+
+                @endif
+
             </div>
 
-            <div class="hero-sub">
-                There are currently no administrative announcements available.
-                New announcements will appear here when they are published.
-            </div>
 
-            <div class="hero-meta">
+        @else
 
-                <div class="hero-av">
-                    CA
+            {{-- NO ANNOUNCEMENTS --}}
+
+            <div class="announcement-item">
+
+                <div class="hero-title">
+                    No announcements yet
                 </div>
 
-                <div class="hero-meta-txt">
-                    <strong>
-                        Campus Administration
-                    </strong>
+                <div class="hero-sub">
+                    There are currently no administrative announcements available.
+                    New announcements will appear here when they are published.
                 </div>
+
+                <div class="hero-meta">
+
+                    <div class="hero-av">
+                        CA
+                    </div>
+
+                    <div class="hero-meta-txt">
+                        <strong>
+                            Campus Administration
+                        </strong>
+                    </div>
+
+                </div>
+
+                <a href="" class="hero-cta" style="
+                       text-decoration:none;
+                       display:inline-flex;
+                       align-items:center;
+                       gap:6px;
+                   ">
+
+                    View announcements
+
+                    <i class="ti ti-arrow-right" aria-hidden="true" style="font-size:15px;">
+                    </i>
+
+                </a>
 
             </div>
 
-            <a href=""
-               class="hero-cta"
-               style="
-                   text-decoration:none;
-                   display:inline-flex;
-                   align-items:center;
-                   gap:6px;
-               ">
+        @endif
 
-                View announcements
-
-                <i class="ti ti-arrow-right"
-                   aria-hidden="true"
-                   style="font-size:15px;">
-                </i>
-
-            </a>
-
-        </div>
-
-    @endif
-
-</div>
+    </div>
 
 
 
@@ -526,85 +506,84 @@ LEFT SIDE: LATEST ADMINISTRATIVE ANNOUNCEMENTS
     </div>
 
     {{-- ==========================================
-ANNOUNCEMENT CAROUSEL JAVASCRIPT
-========================================== --}}
+    ANNOUNCEMENT CAROUSEL JAVASCRIPT
+    ========================================== --}}
 
-<script>
+    <script>
 
-    let currentAnnouncement = 0;
+        let currentAnnouncement = 0;
 
-    const announcementSlides =
-        document.querySelectorAll('.announcement-slide');
+        const announcementSlides =
+            document.querySelectorAll('.announcement-slide');
 
-    const announcementDots =
-        document.querySelectorAll('.announcement-dot');
+        const announcementDots =
+            document.querySelectorAll('.announcement-dot');
 
 
-    function showAnnouncement(index) {
+        function showAnnouncement(index) {
 
-        if (!announcementSlides.length) {
-            return;
+            if (!announcementSlides.length) {
+                return;
+            }
+
+            if (index >= announcementSlides.length) {
+                index = 0;
+            }
+
+            if (index < 0) {
+                index = announcementSlides.length - 1;
+            }
+
+            currentAnnouncement = index;
+
+
+            announcementSlides.forEach((slide, i) => {
+
+                slide.classList.toggle(
+                    'active',
+                    i === currentAnnouncement
+                );
+
+            });
+
+
+            announcementDots.forEach((dot, i) => {
+
+                dot.classList.toggle(
+                    'active',
+                    i === currentAnnouncement
+                );
+
+            });
+
         }
 
-        if (index >= announcementSlides.length) {
-            index = 0;
-        }
 
-        if (index < 0) {
-            index = announcementSlides.length - 1;
-        }
+        function changeAnnouncement(direction) {
 
-        currentAnnouncement = index;
-
-
-        announcementSlides.forEach((slide, i) => {
-
-            slide.classList.toggle(
-                'active',
-                i === currentAnnouncement
+            showAnnouncement(
+                currentAnnouncement + direction
             );
 
-        });
+        }
 
 
-        announcementDots.forEach((dot, i) => {
+        /*
+        |--------------------------------------------------------------------------
+        | Automatic rotation
+        |--------------------------------------------------------------------------
+        */
 
-            dot.classList.toggle(
-                'active',
-                i === currentAnnouncement
-            );
+        if (announcementSlides.length > 1) {
 
-        });
+            setInterval(function () {
 
-    }
+                changeAnnouncement(1);
 
+            }, 6000);
 
-    function changeAnnouncement(direction) {
+        }
 
-        showAnnouncement(
-            currentAnnouncement + direction
-        );
-
-    }
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | Automatic rotation
-    |--------------------------------------------------------------------------
-    */
-
-    if (announcementSlides.length > 1) {
-
-        setInterval(function () {
-
-            changeAnnouncement(1);
-
-        }, 6000);
-
-    }
-
-</script>
+    </script>
 
 </div>
-

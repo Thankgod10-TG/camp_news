@@ -127,12 +127,12 @@
                             @forelse(auth()->user()->notifications->take(10) as $index => $notification)
 
                                 <a href="{{ $notification->data['url'] ?? '#' }}" class="
-                                                                                            notification-item
-                                                                                            {{ is_null($notification->read_at) ? 'unread' : '' }}
-                                                                                            @if($index >= 5)
-                                                                                                notification-extra hidden-notification
-                                                                                            @endif
-                                                                                        ">
+                                                                                                    notification-item
+                                                                                                    {{ is_null($notification->read_at) ? 'unread' : '' }}
+                                                                                                    @if($index >= 5)
+                                                                                                        notification-extra hidden-notification
+                                                                                                    @endif
+                                                                                                ">
 
                                     {{-- ICON --}}
                                     <div class="notification-item-icon">
@@ -234,16 +234,16 @@
                             </a>
 
                             <!-- <a class="dd-row" href="">
-                                                <i class="ti ti-edit"></i> Submit a Post
-                                            </a>
+                                                    <i class="ti ti-edit"></i> Submit a Post
+                                                </a>
 
-                                            <a class="dd-row" href="">
-                                                <i class="ti ti-bookmark"></i> Saved Items
-                                            </a>
+                                                <a class="dd-row" href="">
+                                                    <i class="ti ti-bookmark"></i> Saved Items
+                                                </a>
 
-                                            <a class="dd-row" href="">
-                                                <i class="ti ti-settings"></i> Settings
-                                            </a> -->
+                                                <a class="dd-row" href="">
+                                                    <i class="ti ti-settings"></i> Settings
+                                                </a> -->
 
                             <div class="dd-div"></div>
 
@@ -339,10 +339,9 @@
                 @endif
 
             </div>
-
-            <span class="ticker-all" onclick="showToast('Loading all campus events...')">
+            <a href="{{ route('event.show') }}" class="ticker-all">
                 View all →
-            </span>
+            </a>
 
         </div>
 
@@ -518,14 +517,14 @@
                 </div>
 
 
-                <!-- Alert Subscription -->
+                <!-- Alert Subscription
                 <div class="newsletter">
                     <div class="nl-title"><i class="ti ti-bell" aria-hidden="true"></i> Alert notifications</div>
                     <div class="nl-sub">Get emergency alerts and important campus updates sent to your email instantly —
                         never miss critical information.</div>
                     <input type="email" class="nl-input" placeholder="student@university.edu.ng" id="emailInput" />
                     <button class="nl-btn" onclick="subscribe()">Subscribe to alerts</button>
-                </div>
+                </div> -->
             </aside>
         </div>
 
@@ -695,271 +694,271 @@
     @endif
 
 
-      <script>
-    /* =========================================================
-       MOBILE MENU
-    ========================================================= */
-    document.addEventListener('DOMContentLoaded', function () {
+    <script>
+        /* =========================================================
+           MOBILE MENU
+        ========================================================= */
+        document.addEventListener('DOMContentLoaded', function () {
 
-        const menuBtn = document.getElementById('mobileMenuBtn');
-        const mobileNav = document.getElementById('mobileNavLinks');
+            const menuBtn = document.getElementById('mobileMenuBtn');
+            const mobileNav = document.getElementById('mobileNavLinks');
 
-        if (!menuBtn || !mobileNav) {
-            console.error('Mobile menu elements not found.');
-            return;
-        }
-
-        menuBtn.addEventListener('click', function (event) {
-
-            event.preventDefault();
-            event.stopPropagation();
-
-            mobileNav.classList.toggle('mobile-open');
-
-            const isOpen = mobileNav.classList.contains('mobile-open');
-
-            menuBtn.setAttribute(
-                'aria-expanded',
-                isOpen ? 'true' : 'false'
-            );
-
-            if (isOpen) {
-                menuBtn.innerHTML = '<i class="ti ti-x"></i>';
-            } else {
-                menuBtn.innerHTML = '<i class="ti ti-menu-2"></i>';
+            if (!menuBtn || !mobileNav) {
+                console.error('Mobile menu elements not found.');
+                return;
             }
-        });
 
+            menuBtn.addEventListener('click', function (event) {
 
-        /* Close when clicking a link */
-        mobileNav.querySelectorAll('a').forEach(function (link) {
+                event.preventDefault();
+                event.stopPropagation();
 
-            link.addEventListener('click', function () {
+                mobileNav.classList.toggle('mobile-open');
 
-                mobileNav.classList.remove('mobile-open');
+                const isOpen = mobileNav.classList.contains('mobile-open');
 
                 menuBtn.setAttribute(
                     'aria-expanded',
-                    'false'
+                    isOpen ? 'true' : 'false'
                 );
 
-                menuBtn.innerHTML =
-                    '<i class="ti ti-menu-2"></i>';
+                if (isOpen) {
+                    menuBtn.innerHTML = '<i class="ti ti-x"></i>';
+                } else {
+                    menuBtn.innerHTML = '<i class="ti ti-menu-2"></i>';
+                }
+            });
+
+
+            /* Close when clicking a link */
+            mobileNav.querySelectorAll('a').forEach(function (link) {
+
+                link.addEventListener('click', function () {
+
+                    mobileNav.classList.remove('mobile-open');
+
+                    menuBtn.setAttribute(
+                        'aria-expanded',
+                        'false'
+                    );
+
+                    menuBtn.innerHTML =
+                        '<i class="ti ti-menu-2"></i>';
+                });
+
+            });
+
+
+            /* Close when clicking outside */
+            document.addEventListener('click', function (event) {
+
+                if (
+                    !mobileNav.contains(event.target) &&
+                    !menuBtn.contains(event.target)
+                ) {
+
+                    mobileNav.classList.remove('mobile-open');
+
+                    menuBtn.setAttribute(
+                        'aria-expanded',
+                        'false'
+                    );
+
+                    menuBtn.innerHTML =
+                        '<i class="ti ti-menu-2"></i>';
+                }
+
             });
 
         });
 
 
-        /* Close when clicking outside */
+        /* =========================================================
+           PROFILE DROPDOWN
+        ========================================================= */
+        function toggleDD() {
+
+            const profileDD = document.getElementById('profileDD');
+            const profileAv = document.getElementById('profileAv');
+
+            if (!profileDD || !profileAv) {
+                return;
+            }
+
+            const isOpen = profileDD.classList.contains('show');
+
+            if (isOpen) {
+
+                profileDD.classList.remove('show');
+                profileAv.classList.remove('open');
+
+            } else {
+
+                profileDD.classList.add('show');
+                profileAv.classList.add('open');
+
+            }
+        }
+
+
         document.addEventListener('click', function (event) {
 
-            if (
-                !mobileNav.contains(event.target) &&
-                !menuBtn.contains(event.target)
-            ) {
+            const profileWrap = document.getElementById('profileWrap');
+            const profileDD = document.getElementById('profileDD');
+            const profileAv = document.getElementById('profileAv');
 
-                mobileNav.classList.remove('mobile-open');
+            if (!profileWrap || !profileDD || !profileAv) {
+                return;
+            }
 
-                menuBtn.setAttribute(
-                    'aria-expanded',
-                    'false'
-                );
+            /* Close dropdown when clicking outside */
+            if (!profileWrap.contains(event.target)) {
 
-                menuBtn.innerHTML =
-                    '<i class="ti ti-menu-2"></i>';
+                profileDD.classList.remove('show');
+                profileAv.classList.remove('open');
+
             }
 
         });
 
-    });
 
+        /* =========================================================
+           SUBMIT POST MODAL
+        ========================================================= */
 
-    /* =========================================================
-       PROFILE DROPDOWN
-    ========================================================= */
-    function toggleDD() {
+        function openModal() {
 
-        const profileDD = document.getElementById('profileDD');
-        const profileAv = document.getElementById('profileAv');
+            const modalOverlay = document.getElementById('modalOverlay');
 
-        if (!profileDD || !profileAv) {
-            return;
-        }
-
-        const isOpen = profileDD.classList.contains('show');
-
-        if (isOpen) {
-
-            profileDD.classList.remove('show');
-            profileAv.classList.remove('open');
-
-        } else {
-
-            profileDD.classList.add('show');
-            profileAv.classList.add('open');
-
-        }
-    }
-
-
-    document.addEventListener('click', function (event) {
-
-        const profileWrap = document.getElementById('profileWrap');
-        const profileDD = document.getElementById('profileDD');
-        const profileAv = document.getElementById('profileAv');
-
-        if (!profileWrap || !profileDD || !profileAv) {
-            return;
-        }
-
-        /* Close dropdown when clicking outside */
-        if (!profileWrap.contains(event.target)) {
-
-            profileDD.classList.remove('show');
-            profileAv.classList.remove('open');
-
-        }
-
-    });
-
-
-    /* =========================================================
-       SUBMIT POST MODAL
-    ========================================================= */
-
-    function openModal() {
-
-        const modalOverlay = document.getElementById('modalOverlay');
-
-        if (!modalOverlay) {
-            console.error('Modal overlay not found.');
-            return;
-        }
-
-        modalOverlay.classList.add('show');
-
-        /* Prevent background scrolling */
-        document.body.style.overflow = 'hidden';
-    }
-
-
-    function closeModal() {
-
-        const modalOverlay = document.getElementById('modalOverlay');
-
-        if (!modalOverlay) {
-            console.error('Modal overlay not found.');
-            return;
-        }
-
-        modalOverlay.classList.remove('show');
-
-        /* Restore background scrolling */
-        document.body.style.overflow = '';
-    }
-
-
-    /* Close modal when clicking the dark overlay */
-    function handleOverlayClick(event) {
-
-        const modalOverlay = document.getElementById('modalOverlay');
-
-        if (!modalOverlay) {
-            return;
-        }
-
-        /*
-         * Only close when the actual overlay is clicked,
-         * not when something inside the modal is clicked.
-         */
-        if (event.target === modalOverlay) {
-            closeModal();
-        }
-
-    }
-
-
-    /* =========================================================
-       CHARACTER COUNTERS
-    ========================================================= */
-
-    function updateCount(element, counterId, maxLength) {
-
-        const counter = document.getElementById(counterId);
-
-        if (!counter) {
-            return;
-        }
-
-        counter.textContent = element.value.length;
-    }
-
-
-    /* =========================================================
-       TOAST MESSAGE
-    ========================================================= */
-
-    function showToast(message, type = 'success') {
-
-        const toast = document.getElementById('toast');
-        const toastMessage = document.getElementById('toastMessage');
-
-        if (!toast || !toastMessage) {
-            return;
-        }
-
-        toastMessage.textContent = message;
-
-        toast.style.background =
-            type === 'error'
-                ? '#dc2626'
-                : '#1a1a2e';
-
-        toast.style.opacity = '1';
-        toast.style.visibility = 'visible';
-
-        clearTimeout(window.toastTimeout);
-
-        window.toastTimeout = setTimeout(function () {
-
-            toast.style.opacity = '0';
-            toast.style.visibility = 'hidden';
-
-        }, 3500);
-    }
-
-
-    /* =========================================================
-       SUBMIT FORM
-    ========================================================= */
-
-    document.addEventListener('DOMContentLoaded', function () {
-
-        const postForm = document.querySelector(
-            '#modalOverlay form'
-        );
-
-        if (!postForm) {
-            return;
-        }
-
-        postForm.addEventListener('submit', function () {
-
-            const submitButton =
-                postForm.querySelector('.btn-submit');
-
-            if (submitButton) {
-
-                submitButton.disabled = true;
-
-                submitButton.innerHTML =
-                    '<i class="ti ti-loader-2"></i> Submitting...';
+            if (!modalOverlay) {
+                console.error('Modal overlay not found.');
+                return;
             }
 
-        });
+            modalOverlay.classList.add('show');
 
-    });
-</script>
+            /* Prevent background scrolling */
+            document.body.style.overflow = 'hidden';
+        }
+
+
+        function closeModal() {
+
+            const modalOverlay = document.getElementById('modalOverlay');
+
+            if (!modalOverlay) {
+                console.error('Modal overlay not found.');
+                return;
+            }
+
+            modalOverlay.classList.remove('show');
+
+            /* Restore background scrolling */
+            document.body.style.overflow = '';
+        }
+
+
+        /* Close modal when clicking the dark overlay */
+        function handleOverlayClick(event) {
+
+            const modalOverlay = document.getElementById('modalOverlay');
+
+            if (!modalOverlay) {
+                return;
+            }
+
+            /*
+             * Only close when the actual overlay is clicked,
+             * not when something inside the modal is clicked.
+             */
+            if (event.target === modalOverlay) {
+                closeModal();
+            }
+
+        }
+
+
+        /* =========================================================
+           CHARACTER COUNTERS
+        ========================================================= */
+
+        function updateCount(element, counterId, maxLength) {
+
+            const counter = document.getElementById(counterId);
+
+            if (!counter) {
+                return;
+            }
+
+            counter.textContent = element.value.length;
+        }
+
+
+        /* =========================================================
+           TOAST MESSAGE
+        ========================================================= */
+
+        function showToast(message, type = 'success') {
+
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+
+            if (!toast || !toastMessage) {
+                return;
+            }
+
+            toastMessage.textContent = message;
+
+            toast.style.background =
+                type === 'error'
+                    ? '#dc2626'
+                    : '#1a1a2e';
+
+            toast.style.opacity = '1';
+            toast.style.visibility = 'visible';
+
+            clearTimeout(window.toastTimeout);
+
+            window.toastTimeout = setTimeout(function () {
+
+                toast.style.opacity = '0';
+                toast.style.visibility = 'hidden';
+
+            }, 3500);
+        }
+
+
+        /* =========================================================
+           SUBMIT FORM
+        ========================================================= */
+
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const postForm = document.querySelector(
+                '#modalOverlay form'
+            );
+
+            if (!postForm) {
+                return;
+            }
+
+            postForm.addEventListener('submit', function () {
+
+                const submitButton =
+                    postForm.querySelector('.btn-submit');
+
+                if (submitButton) {
+
+                    submitButton.disabled = true;
+
+                    submitButton.innerHTML =
+                        '<i class="ti ti-loader-2"></i> Submitting...';
+                }
+
+            });
+
+        });
+    </script>
 
     <script src="{{ asset('home_asset/js/notification.js') }}"></script>
 
