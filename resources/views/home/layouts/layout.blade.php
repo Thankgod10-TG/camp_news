@@ -122,70 +122,79 @@
 
 
                         {{-- NOTIFICATION LIST --}}
-                        <div class="notification-list" id="notificationList">
+                        {{-- NOTIFICATION LIST --}}
+<div class="notification-list" id="notificationList">
 
-                            @forelse(auth()->user()->notifications->take(10) as $index => $notification)
+    @forelse(auth()->user()->notifications->take(10) as $index => $notification)
 
-                                <a href="{{ $notification->data['url'] ?? '#' }}" class="
-                                                                                                    notification-item
-                                                                                                    {{ is_null($notification->read_at) ? 'unread' : '' }}
-                                                                                                    @if($index >= 5)
-                                                                                                        notification-extra hidden-notification
-                                                                                                    @endif
-                                                                                                ">
+        @php
+            $isPost = ($notification->data['type'] ?? '') === 'post';
+            $tag = $isPost ? 'div' : 'a';
+        @endphp
 
-                                    {{-- ICON --}}
-                                    <div class="notification-item-icon">
+        <{{ $tag }}
+            @if(!$isPost) href="{{ $notification->data['url'] ?? '#' }}" @endif
+            class="
+                notification-item
+                {{ is_null($notification->read_at) ? 'unread' : '' }}
+                @if($index >= 5)
+                    notification-extra hidden-notification
+                @endif
+            "
+        >
 
-                                        @if(($notification->data['type'] ?? '') === 'post')
-                                            <i class="ti ti-file-text"></i>
-                                        @elseif(($notification->data['type'] ?? '') === 'announcement')
-                                            <i class="ti ti-speakerphone"></i>
-                                        @elseif(($notification->data['type'] ?? '') === 'event')
-                                            <i class="ti ti-calendar-event"></i>
-                                        @else
-                                            <i class="ti ti-bell"></i>
-                                        @endif
+            {{-- ICON --}}
+            <div class="notification-item-icon">
 
-                                    </div>
+                @if(($notification->data['type'] ?? '') === 'post')
+                    <i class="ti ti-file-text"></i>
+                @elseif(($notification->data['type'] ?? '') === 'announcement')
+                    <i class="ti ti-speakerphone"></i>
+                @elseif(($notification->data['type'] ?? '') === 'event')
+                    <i class="ti ti-calendar-event"></i>
+                @else
+                    <i class="ti ti-bell"></i>
+                @endif
 
-
-                                    {{-- CONTENT --}}
-                                    <div class="notification-item-content">
-
-                                        <div class="notification-item-title">
-                                            {{ $notification->data['title'] ?? 'New notification' }}
-                                        </div>
-
-                                        <div class="notification-item-message">
-                                            {{ $notification->data['message'] ?? '' }}
-                                        </div>
-
-                                        <div class="notification-item-time">
-                                            {{ $notification->created_at->diffForHumans() }}
-                                        </div>
-
-                                    </div>
+            </div>
 
 
-                                    {{-- UNREAD INDICATOR --}}
-                                    @if(is_null($notification->read_at))
-                                        <span class="notification-item-unread"></span>
-                                    @endif
+            {{-- CONTENT --}}
+            <div class="notification-item-content">
 
-                                </a>
+                <div class="notification-item-title">
+                    {{ $notification->data['title'] ?? 'New notification' }}
+                </div>
 
-                            @empty
+                <div class="notification-item-message">
+                    {{ $notification->data['message'] ?? '' }}
+                </div>
 
-                                <div class="notification-empty">
-                                    <i class="ti ti-bell-off"></i>
-                                    <div>No notifications</div>
-                                    <span>You're all caught up.</span>
-                                </div>
+                <div class="notification-item-time">
+                    {{ $notification->created_at->diffForHumans() }}
+                </div>
 
-                            @endforelse
+            </div>
 
-                        </div>
+
+            {{-- UNREAD INDICATOR --}}
+            @if(is_null($notification->read_at))
+                <span class="notification-item-unread"></span>
+            @endif
+
+        </{{ $tag }}>
+
+    @empty
+
+        <div class="notification-empty">
+            <i class="ti ti-bell-off"></i>
+            <div>No notifications</div>
+            <span>You're all caught up.</span>
+        </div>
+
+    @endforelse
+
+</div>
 
 
                         {{-- VIEW ALL --}}

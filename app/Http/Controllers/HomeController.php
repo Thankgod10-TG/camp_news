@@ -113,7 +113,7 @@ class HomeController extends Controller
             ->whereIn('status', ['approved', 'published'])
             ->whereDate('event_date', '>=', now()->toDateString())
             ->orderBy('event_date', 'asc')
-            ->take(6)
+            ->take(10)
             ->get();
 
         /*
@@ -125,7 +125,7 @@ class HomeController extends Controller
         $campusPosts = Post::with(['user', 'category'])
             ->whereIn('status', ['pending', 'published'])
             ->latest('created_at')
-            ->take(5)
+            ->take(10)
             ->get();
 
         $recentPosts = Post::with(['user', 'category'])
