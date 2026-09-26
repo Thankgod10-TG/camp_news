@@ -459,7 +459,7 @@
                     {{-- POST DETAILS --}}
                     <div class="col-lg">
 
-                        <a href="{{ route('post.show', $post) }}"
+                        <a href="{{ route('post.show', $post->slug) }}"
                            class="post-title">
 
                             {{ $post->title }}
@@ -539,7 +539,7 @@
                         <div class="review-actions">
 
                             {{-- VIEW --}}
-                            <a href="{{ route('post.show', $post) }}"
+                            <a href="{{ route('post.show', $post->slug) }}"
                                class="btn btn-outline-primary"
                                title="Review Post">
 
