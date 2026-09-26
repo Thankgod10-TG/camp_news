@@ -295,9 +295,9 @@
     <div class="page-hero">
         <div class="page-hero-inner">
             <div class="breadcrumb">
-                <a href="../index.html">Home</a>
+                <a href="{{ route('user.dashboard') }}">Home</a>
                 <i class="ti ti-chevron-right" aria-hidden="true"></i>
-                <a href="#">Announcements</a>
+                <a href="{{ route('announcement.show') }}">Announcements</a>
                 <i class="ti ti-chevron-right" aria-hidden="true"></i>
                 <span style="color:var(--navy-light);">Resumption date confirmed</span>
             </div>

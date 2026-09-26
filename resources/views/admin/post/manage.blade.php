@@ -728,7 +728,7 @@
 
                         <div class="moderation-post-title">
 
-                            <a href="{{ route('admin.post.show', $post->id) }}">
+                            <a href="{{ route('post.show', $post->id) }}">
 
                                 {{ $post->title }}
 
@@ -848,7 +848,7 @@
 
                             {{-- VIEW --}}
 
-                            <a href="{{ route('admin.post.show', $post->id) }}"
+                            <a href="{{ route('post.show', $post->id) }}"
                                class="btn btn-outline-info moderation-action"
                                title="Review Post">
 

@@ -83,7 +83,7 @@ Route::middleware(['auth', 'verified', "rolemanager:admin"])->group(function () 
 
             // View Single Post
             Route::get('/post/{post}', 'show')
-                ->name('admin.post.show');
+                ->name('post.show');
 
             // Verify Post
             Route::put('/post/{post}/verify', 'verify')
