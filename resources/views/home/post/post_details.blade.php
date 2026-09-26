@@ -903,84 +903,99 @@
 
                             {{-- LIKES --}}
 
-                            <div class="post-info-box">
 
-                                <div class="post-info" style="
+<div class="post-info-box">
+    <div class="post-info" style="
+        display:flex !important;
+        flex-direction:row !important;
+        align-items:center !important;
+        gap:11px !important;
+        width:100% !important;
+    ">
+
+        <button type="button"
+            class="like-post-btn"
+            data-post-id="{{ $post->id }}"
+            data-like-url="{{ route('post.like', $post->id) }}"
+            data-liked="{{ $post->likes()->where('user_id', auth()->id())->exists() ? 'true' : 'false' }}"
+            style="
+                width:36px !important;
+                height:36px !important;
+                min-width:36px !important;
+                flex-shrink:0 !important;
+                border:none !important;
+                border-radius:8px !important;
+                background:#fff1f2 !important;
+                color:#c8102e !important;
                 display:flex !important;
-                flex-direction:row !important;
                 align-items:center !important;
-                gap:11px !important;
-                width:100% !important;
+                justify-content:center !important;
+                padding:0 !important;
+                margin:0 !important;
+                cursor:pointer !important;
+                font-size:18px !important;
             ">
 
-                                    <button type="button" class="like-post-btn" data-post-id="{{ $post->id }}"
-                                        data-like-url="{{ route('post.like', $post->id) }}"
-                                        data-liked="{{ $post->likes()->where('user_id', auth()->id())->exists() ? 'true' : 'false' }}"
-                                        style="
-                    width:36px !important;
-                    height:36px !important;
-                    min-width:36px !important;
-                    flex-shrink:0 !important;
-                    border:none !important;
-                    border-radius:8px !important;
-                    background:#fff1f2 !important;
-                    color:#c8102e !important;
-                    display:flex !important;
-                    align-items:center !important;
-                    justify-content:center !important;
-                    padding:0 !important;
-                    margin:0 !important;
-                    cursor:pointer !important;
+            <i class="ti {{ $post->likes()->where('user_id', auth()->id())->exists() ? 'ti-heart-filled' : 'ti-heart' }}"
+                style="
                     font-size:18px !important;
+                    line-height:1 !important;
                 ">
-                                        <i class="ti {{ $post->likes()->where('user_id', auth()->id())->exists() ? 'ti-heart-filled' : 'ti-heart' }}"
-                                            style="
-                        font-size:18px !important;
-                        line-height:1 !important;
-                    "></i>
-                                    </button>
+            </i>
+        </button>
 
-                                    <div style="
-                    display:flex !important;
-                    flex-direction:column !important;
-                    align-items:flex-start !important;
-                    justify-content:center !important;
-                    gap:0 !important;
-                    margin:0 !important;
-                    padding:0 !important;
-                ">
+        <div style="
+            display:flex !important;
+            flex-direction:column !important;
+            align-items:flex-start !important;
+            justify-content:center !important;
+            gap:0 !important;
+            margin:0 !important;
+            padding:0 !important;
+        ">
 
-                                        <div style="
-                        color:#94a3b8 !important;
-                        font-size:10px !important;
-                        font-weight:700 !important;
-                        text-transform:uppercase !important;
-                        letter-spacing:.05em !important;
-                        line-height:1.3 !important;
-                        margin:0 0 3px 0 !important;
-                        padding:0 !important;
-                    ">
-                                            Likes
-                                        </div>
+            <div style="
+                color:#94a3b8 !important;
+                font-size:10px !important;
+                font-weight:700 !important;
+                text-transform:uppercase !important;
+                letter-spacing:.05em !important;
+                line-height:1.3 !important;
+                margin:0 0 3px 0 !important;
+                padding:0 !important;
+            ">
+                Likes
+            </div>
 
-                                        <div style="
-                        color:#0b1730 !important;
-                        font-size:13px !important;
-                        font-weight:600 !important;
-                        line-height:1.4 !important;
-                        margin:0 !important;
-                        padding:0 !important;
-                    ">
-                                            <span id="likes-count-{{ $post->id }}">
-                                                {{ number_format($post->likes ?? 0) }}
-                                            </span>
-                                        </div>
+            <div style="
+                color:#0b1730 !important;
+                font-size:13px !important;
+                font-weight:600 !important;
+                line-height:1.4 !important;
+                margin:0 !important;
+                padding:0 !important;
+            ">
+                <span id="likes-count-{{ $post->id }}">
+                    {{ number_format($post->likes ?? 0) }}
+                </span>
+            </div>
 
-                                    </div>
+            <small style="
+                color:#94a3b8 !important;
+                font-size:9px !important;
+                font-weight:500 !important;
+                line-height:1.3 !important;
+                margin-top:2px !important;
+                white-space:nowrap !important;
+            ">
+                Click to like/unlike
+            </small>
 
-                                </div>
+        </div>
+    </div>
+</div>
 
-                            </div>
+
 
 
                         </div>

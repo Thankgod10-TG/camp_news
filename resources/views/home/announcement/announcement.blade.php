@@ -57,13 +57,36 @@
                 </div>
             </div>
 
-            <!-- ARTICLE -->
+<!-- ARTICLE -->
+<div class="article-card">
 
-            <div class="article-card">
+    {{-- ANNOUNCEMENT IMAGE --}}
+    @if($announcement->image)
+        <div style="
+            width:100%;
+            margin-bottom:28px;
+            overflow:hidden;
+            border-radius:12px;
+            background:#f1f5f9;
+        ">
+            <img
+                src="{{ asset('storage/' . $announcement->image) }}"
+                alt="{{ $announcement->title }}"
+                style="
+                    display:block;
+                    width:100%;
+                    max-width:100%;
+                    height:auto;
+                    max-height:500px;
+                    object-fit:cover;
+                "
+            >
+        </div>
+    @endif
 
-                <div class="article-body">
+    <div class="article-body">
 
-                    <h1 style="
+        <h1 style="
             margin: 0 0 28px;
             padding-bottom: 18px;
             color: #0b1730;
@@ -74,28 +97,28 @@
             text-align: left;
             border-bottom: 1px solid #e5e7eb;
         ">
-                        {{ $announcement->title }}
-                    </h1>
+            {{ $announcement->title }}
+        </h1>
 
-                    {!! $announcement->body !!}
+        {!! $announcement->body !!}
 
-                </div>
+    </div>
 
-                <div class="tags-row">
+    <div class="tags-row">
+        @if($announcement->category)
+            <span class="tag navy">
+                {{ $announcement->category->name }}
+            </span>
+        @endif
 
-                    @if($announcement->category)
-                        <span class="tag navy">
-                            {{ $announcement->category->name }}
-                        </span>
-                    @endif
+        <span class="tag">
+            {{ ucfirst($announcement->visibility) }}
+        </span>
+    </div>
 
-                    <span class="tag">
-                        {{ ucfirst($announcement->visibility) }}
-                    </span>
+</div>
 
-                </div>
 
-            </div>
             <!-- AUTHOR -->
             <div class="author-av">
                 {{ strtoupper(substr($announcement->user->name ?? 'U', 0, 2)) }}
